@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Automation Daily - November 29, 2026</title>
+<style>body{background:#0b0c16;color:#e5e7eb;font-family:system-ui,Arial,sans-serif;line-height:1.6;margin:0;padding:24px}.wrap{max-width:780px;margin:0 auto}h1{color:#a78bfa;font-size:28px}h2{color:#34d399;font-size:19px;margin-top:30px}a{color:#fbbf24}.tip{margin-top:28px;padding:18px 20px;border-left:4px solid #34d399;background:#121428;border-radius:8px}.sponsor{margin-top:30px;padding:18px 20px;border:1px solid #2a2a40;border-radius:12px;background:#0f1020}.meta,.footer{font-size:12px;color:#9aa0aa}p{margin:12px 0}</style><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9959815194191047" crossorigin="anonymous"></script>
+</head>
+<body><div class="wrap">
+<h1>AI Automation Daily - November 29, 2026</h1>
+<p>Theme for this issue: cut the bill by changing the loop, not by waiting for a cheaper model. Five fresh developments that move work to local tools, on-demand tools, tighter specs and correctly priced jobs. All savings figures below are claims from vendors or their users, not independently audited results.</p>
+<h2>1. A free local skill puts 42 video tools inside your coding agent</h2>
+<p>ffmpeg-skill, an MIT project that passed 12,000 GitHub stars this week, wraps 42 FFmpeg tools as an agent skill for Claude Code, Cursor and Codex. It covers cutting, joining, silence removal, resizing, subtitles and karaoke, HDR to SDR, LUTs, loudness normalisation, multicamera sync and delivery checks, with a machine-readable contract and an MCP server. The workflow is fixed: probe, prefer lossless edits, inspect, verify. A script measures duration, resolution, frame rate and LUFS after every output. There is no cloud dependency and no API key, and most tools need only a local FFmpeg install. Practical move: route repeatable video cleanup through a local deterministic skill instead of a paid cloud video API, and keep the built-in self-check as the acceptance test.</p>
+<p class="meta">Source: <a href="https://github.com/kajisho5/ffmpeg-skill">ffmpeg-skill repository</a></p>
+<h2>2. Fleetlayer links coding agents scattered across your machines</h2>
+<p>Released publicly on November 28, 2026, Fleetlayer puts Claude Code and Codex sessions on a laptop, a home server and a VPS into one control plane, even when they run under different accounts. Sessions can message each other over the command line and, subject to rules you set, share files and a browser where you are already signed in through Playwright MCP. Credentials and execution records stay on your own machines, and the project is self-hosted and source available. The tradeoff is a wider reach for each agent: more browser access and more folders. Practical move: before granting access, write down exactly which folders and browser profiles each session may touch, and give long-running tasks to the machine that already holds the signed-in session instead of rebuilding it.</p>
+<p class="meta">Source: <a href="https://fleetlayer.ai">Fleetlayer</a></p>
+<h2>3. MTS Bank turns a microservice from person-weeks into hours with a spec template</h2>
+<p>At the ArchDays conference on November 27, 2026, Evgeny Voitov of MTS Bank showed a microservice factory: a single description form covering hypothesis, event storming, bounded context and aggregate cards, plus the command API, query API and materialised view, is handed to an agent that writes the service. Work that took 3 to 4 person-weeks now takes hours. The model comparison is the useful part. Codex, Claude and Kimi handled even poor descriptions; as the description improved, the gap narrowed and cheaper models became competitive, with DeepSeek Flash giving strong results for little money. Subscriptions also beat paying per API call. Without the template, models often skipped or misimplemented CQRS. Practical move: invest in a precise reusable spec and fixed rails before upgrading the model, and price subscriptions against your real call volume.</p>
+<p class="meta">Source: <a href="https://news.hamidun.com/en/news/18612/mts-bank-builds-a-microservice-in-hours-instead-of-3-4-perso">MTS Bank microservice factory report</a></p>
+<h2>4. Owner fixed a quality drop by loading tools only when asked</h2>
+<p>A November 29, 2026 account of Owner Agent describes a practical lesson for anyone building a tool-heavy assistant. The restaurant agent reached 241 tools across 27 product areas after 829 merged pull requests in 25 weeks, but quality dipped once the catalog passed roughly 200 tools because loading all of them consumed too much context. Owner switched to loading tools by request: raising the price of guacamole now pulls in three menu tools only. Failed conversations are turned into offline tests by an internal coding platform, the new case must pass and then stays in the suite, every proposed change is shown with before and after values, and costlier mistakes need a second confirmation. Practical move: treat the tool list as a context budget, retrieve only relevant tools per request, and convert every failure into a regression test.</p>
+<p class="meta">Source: <a href="https://23daily.ai/story/6f5088ea4faedb5d?lang=en">Owner Agent breakdown</a></p>
+<h2>5. A fresh price guide makes the case for costing a finished job</h2>
+<p>Prices checked on November 28, 2026 show a spread of more than 200 times between agent pricing units. A Copilot Studio credit was 0.008 dollars while an Agentforce conversation was 2.00 dollars, so credit counts alone say nothing. Real free tiers exist: Zapier Agents includes 400 activities a month, StackAI offers 500 runs a month with two projects, and ChatGPT, Claude and Gemini all have zero-cost plans with agent features and usage caps. Most paid agent features sit at 17 to 25 dollars per person per month. In a worked example of 300 jobs a month, one minute of human review per job cost more than twice the model bill. Practical move: write down cost per completed task including review time, start on a free tier for one real workflow, and only pay when a measured cap is reached.</p>
+<p class="meta">Source: <a href="https://crevio.co/blog/ai-agent-cost">AI agent cost guide</a></p>
+<h2>Automation tip of the day: price the finished job, not the token</h2>
+<div class="tip">Four checks that survive a vendor benchmark. (1) Split each workflow into plan, execute and verify, and price each stage separately. (2) Move mechanical, repeatable steps to a local skill or a free tier, and retrieve only the tools the current step needs. (3) Write the spec once as a reusable template, since a better description lets a cheaper model do the same job. (4) Put a hard per-run cap and a human approval gate in front of any agent that can publish, purchase, send or call someone, and count review minutes in the cost. Judge every saving by cost per completed task on your own workload, not by a single vendor run.</div>
+<div class="sponsor">
+<strong style="color:#fff;font-size:18px;">Supported by</strong><br><br>
+<p>Cut your AI bills with hands-off automations and ready-made digital products:</p>
+<ul>
+<li><a href="https://ai-gumroad-products.vercel.app/">AI automation toolkits &amp; prompts on Gumroad</a></li>
+<li><a href="https://ko-fi.com/aidaily">Buy me a coffee on Ko-fi</a></li>
+<li><a href="https://buymeacoffee.com/felovery">Support on Buy Me a Coffee</a></li>
+</ul>
+<p class="meta">AI Nexus Daily is independent. Sponsor links help keep the newsletter free.</p>
+</div>
+<p class="footer">Some links are affiliate links; they cost you nothing and help keep this newsletter free.</p></div>
+<div class="nl-promo" style="margin:28px 0;padding:18px 20px;border:1px solid #2a2a40;border-radius:12px;background:#0f1020;color:#e5e7eb;font-family:system-ui,Arial">
+  <div style="font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#a78bfa;margin-bottom:6px">Sponsor &middot; AI Automation Daily</div>
+  <p style="margin:0 0 10px;line-height:1.6"><strong>Need this built for you?</strong> We design done-for-you AI automation &mdash; WhatsApp outreach, faceless video pipelines, content &amp; SEO engines, custom agents &mdash; that runs 24/7 at $0. <a href="mailto:felovery@gmail.com?subject=AI%20Automation%20project" style="color:#34d399">Email us &rarr;</a></p>
+  <p style="margin:0;font-size:14px"><a href="https://ai-gumroad-products.vercel.app/" target="_blank" rel="noopener" style="color:#fbbf24">&#128722; Free AI Kits</a> &nbsp;&middot;&nbsp; <a href="https://ko-fi.com/aidaily" target="_blank" rel="noopener" style="color:#fff">&#9749; Support on Ko-fi</a> &nbsp;&middot;&nbsp; <a href="https://buymeacoffee.com/felovery" target="_blank" rel="noopener" style="color:#ffd700">&#9749; Buy Me a Coffee</a></p>
+</div>
+<p style="font-size:12px;color:#9aa0aa;margin-top:8px">Some links are affiliate links; they cost you nothing and help keep this newsletter free.</p>
+</body></html>
