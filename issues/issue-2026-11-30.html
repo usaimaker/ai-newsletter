@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Automation Daily - November 30, 2026</title>
+<style>body{background:#0b0c16;color:#e5e7eb;font-family:system-ui,Arial,sans-serif;line-height:1.6;margin:0;padding:24px}.wrap{max-width:780px;margin:0 auto}h1{color:#a78bfa;font-size:28px}h2{color:#34d399;font-size:19px;margin-top:30px}a{color:#fbbf24}.tip{margin-top:28px;padding:18px 20px;border-left:4px solid #34d399;background:#121428;border-radius:8px}.sponsor{margin-top:30px;padding:18px 20px;border:1px solid #2a2a40;border-radius:12px;background:#0f1020}.meta,.footer{font-size:12px;color:#9aa0aa}p{margin:12px 0}</style><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9959815194191047" crossorigin="anonymous"></script>
+</head>
+<body><div class="wrap">
+<h1>AI Automation Daily - November 30, 2026</h1>
+<p>Theme for this issue: buy the outcome, not the label. Five fresh developments that cut automation cost through free trial windows, subscription quotas, on-device work and a little vetting before you install. All savings and benchmark figures below are claims from vendors or their users, not independently audited results.</p>
+
+<h2>1. Amazon Quick builds an office suite around agents</h2>
+<p>Amazon opened re:Invent 2026 in Las Vegas on November 30 and unveiled Quick, a family of office apps designed around agents rather than retrofitted for them. Quick Docs, Quick Sheets and Quick Slides let agents refresh a spreadsheet with new data or reorganize a deck when workplace events change. Quick Sheets supports more than 500 functions and can sync new rows straight from an AWS database with no manual update. Business pricing runs 3 to 40 dollars per user per month. Amazon is also working with HP on AI PCs that keep light tasks on the device and send only complex requests to the cloud, which trims compute spend. Docs enter preview in December, with Sheets and Slides in January 2027. Practical move: if your team pays for a general office suite but mainly needs status updates and slide assembly, price Quick against your current seat cost before the next renewal.</p>
+<p class="meta">Source: <a href="https://www.channelnewsasia.com/business/amazons-aws-adds-tools-quick-productivity-software-rival-google-microsoft-6592306">Reuters / AWS Quick at re:Invent 2026</a></p>
+
+<h2>2. SWE-2.1 is free through December 8, with a 10x faster tier</h2>
+<p>Cognition released SWE-2.1 on November 24, a coding model trained with reinforcement learning on Kimi K3, and made it free in Devin Desktop and Devin CLI through December 8. The company reports Terminal-Bench 4.1 rising from 24.2 to 50.0 and FrontierCode 2.0 from 24.1 to 41.3. SWE-2.1 Ultrafast serves the same model on Cerebras chips at roughly 600 tokens per second, about ten times the standard 60 tokens per second; Ultrafast is listed at 5 dollars per million input tokens and 25 per million output. A discounted rate runs until January 30. These are vendor-reported numbers in a field where Claude Opus 5.5, Gemini 4 Neon and GPT-6.2 Sol still lead on Cognition's own table. Practical move: use the free window to test the model on your own repository and measure time to a merged fix, not the benchmark score.</p>
+<p class="meta">Source: <a href="https://gettoolrank.com/news/cognition-swe-2-1">Cognition SWE-2.1 release and pricing</a></p>
+
+<h2>3. GLM-5.4 gives subscribers 50 percent more tokens at the same price</h2>
+<p>Z.ai released GLM-5.4 on November 23, its first Loop Transformer flagship: about 750B base parameters with 28 layers run through two forward passes to approach the reasoning depth of a much larger model. It adds vision input, a 1M context window and up to 128K output. For existing GLM Coding Plan subscribers the weekly token allowance is 1.5 times that of GLM-5.3 at the same subscription price, and every tier includes the model. The catch for automation builders: the standalone pay-as-you-go API is still waiting on a security review and weights are not published, so direct API pipelines cannot switch to it today. The free route remains GLM-4.7-Flash on the standard API. Practical move: keep production automations on the free Flash endpoint and spend the subscription quota on heavy planning passes that need the deeper model.</p>
+<p class="meta">Source: <a href="https://api.koalaapi.com/blog/glm-5-4-loop-transformer-developer-guide">GLM-5.4 Loop Transformer developer guide</a></p>
+
+<h2>4. Score an agent skill before you install it</h2>
+<p>In the November 30 launch roundup, Skillland drew 204 upvotes on Product Hunt by scoring agent skills before you install them. The pitch is straightforward: skills now circulate as small packages, and a poor one can waste tokens, pull in unwanted dependencies or leak data. A scoring layer inspects the skill and flags what it does before it joins your agent. The same roundup shows how far agent reach has widened: ContentIn for Agents schedules LinkedIn posts from Claude or ChatGPT for free, and Voice Cursor lets a user speak to a computer and have an agent carry out the task. Practical move: treat a new skill like a new browser extension, read its score and requested permissions first, and trial it in a throwaway profile with no real credentials.</p>
+<p class="meta">Source: <a href="https://startupcorners.com/digest/product-digest-2026-11-30">Product launch roundup, November 30 2026</a></p>
+
+<h2>5. The agent is rarely the bill; the model behind it is</h2>
+<p>A November 2026 guide to free coding agents makes a useful cost point for anyone automating development work. Seven tools cleared a genuine zero-dollar path: OpenCode, Aider, Cline, GitHub Copilot Free, Google Antigravity CLI, OpenHands and Trae. Four are open source with bring-your-own-key and no tool fee, while hosted tiers cap usage, for example Copilot Free at 2,000 completions a month and Trae at 5,000 autocompletions. The authors stress that the client is rarely the expensive part; the model behind it is. Pointing an open-source agent at Ollama or a free-tier model gives a real zero-dollar path, but free-model catalogs change often and quotas are sometimes unpublished. Practical move: pick one open-source agent, pin the model name in config, and log tokens per completed task so a quiet pricing change cannot inflate the monthly bill.</p>
+<p class="meta">Source: <a href="https://aiagentslist.com/blog/best-free-ai-coding-agents">Best free AI coding agents, November 2026</a></p>
+
+<div class="tip"><strong>Automation tip of the day: price the finished job, not the token.</strong> (1) Split each workflow into plan, execute and verify, and price each stage separately. (2) Spend free evaluation windows such as SWE-2.1 through December 8 and free Flash endpoints on the mechanical passes. (3) Vet any skill before install with a scoring tool, and sandbox anything that runs code. (4) Put a hard per-run cap and a human gate in front of agents that publish, buy or send. (5) Judge every saving by cost per completed task on your own workload, since vendor benchmarks are single runs and exclude the correction pass.</div>
+
+<div class="sponsor">
+<strong style="color:#fff;font-size:18px;">Supported by</strong><br><br>
+<p>Cut your AI bills with hands-off automations and ready-made digital products:</p>
+<ul>
+<li><a href="https://ai-gumroad-products.vercel.app/">AI automation toolkits &amp; prompts on Gumroad</a></li>
+<li><a href="https://ko-fi.com/aidaily">Buy me a coffee on Ko-fi</a></li>
+<li><a href="https://buymeacoffee.com/felovery">Support on Buy Me a Coffee</a></li>
+</ul>
+<p class="meta">AI Nexus Daily is independent. Sponsor links help keep the newsletter free.</p>
+</div>
+<p class="footer">Some links are affiliate links; they cost you nothing and help keep this newsletter free.</p></div>
+<div class="nl-promo" style="margin:28px 0;padding:18px 20px;border:1px solid #2a2a40;border-radius:12px;background:#0f1020;color:#e5e7eb;font-family:system-ui,Arial">
+  <div style="font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#a78bfa;margin-bottom:6px">Sponsor &middot; AI Automation Daily</div>
+  <p style="margin:0 0 10px;line-height:1.6"><strong>Need this built for you?</strong> We design done-for-you AI automation &mdash; WhatsApp outreach, faceless video pipelines, content &amp; SEO engines, custom agents &mdash; that runs 24/7 at $0. <a href="mailto:felovery@gmail.com?subject=AI%20Automation%20project" style="color:#34d399">Email us &rarr;</a></p>
+  <p style="margin:0;font-size:14px"><a href="https://ai-gumroad-products.vercel.app/" target="_blank" rel="noopener" style="color:#fbbf24">&#128722; Free AI Kits</a> &nbsp;&middot;&nbsp; <a href="https://ko-fi.com/aidaily" target="_blank" rel="noopener" style="color:#fff">&#9749; Support on Ko-fi</a> &nbsp;&middot;&nbsp; <a href="https://buymeacoffee.com/felovery" target="_blank" rel="noopener" style="color:#ffd700">&#9749; Buy Me a Coffee</a></p>
+</div>
+<p style="font-size:12px;color:#9aa0aa;margin-top:8px">Some links are affiliate links; they cost you nothing and help keep this newsletter free.</p>
+</body></html>
