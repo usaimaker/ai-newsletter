@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Automation Daily - December 3, 2026</title>
+<style>body{background:#0b0c16;color:#e5e7eb;font-family:system-ui,Arial,sans-serif;line-height:1.6;margin:0;padding:24px}.wrap{max-width:780px;margin:0 auto}h1{color:#a78bfa;font-size:28px}h2{color:#34d399;font-size:19px;margin-top:30px}a{color:#fbbf24}.tip{margin-top:28px;padding:18px 20px;border-left:4px solid #34d399;background:#121428;border-radius:8px}.sponsor{margin-top:30px;padding:18px 20px;border:1px solid #2a2a40;border-radius:12px;background:#0f1020}.meta,.footer{font-size:12px;color:#9aa0aa}p{margin:12px 0}</style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9959815194191047" crossorigin="anonymous"></script>
+</head>
+<body><div class="wrap">
+<h1>AI Automation Daily - December 3, 2026</h1>
+<p>Today's theme: stop paying for the plumbing. Five fresh developments that cut the bill by using cheaper open-weight executors, free management layers, faster deterministic checks and typed decisions. All savings figures below are vendor, researcher or user claims, not independently audited results.</p>
+
+<h2>1. Amazon Ergo: frontier-class agent work at $1 per million input tokens</h2>
+<p>Amazon launched Ergo at re:Invent in Las Vegas on December 1 to 2, 2026, a 1.1-trillion-parameter mixture-of-experts model with 55 billion active parameters per token, a 1 million token context window and open weights on Hugging Face. On Amazon Bedrock it costs $1 per million input tokens and $3 per million output tokens, running above 400 output tokens per second; a Trainium 3SR Turbo preview reaches 2,200 tokens per second. Amazon reports 14.3 minutes and $1.41 per software-engineering task, about 50% faster and roughly 10% cheaper than Kimi K3.1 Pro, and says it plugs into Claude Code, Codex and OpenCode without changing your toolchain. Caveats: the benchmark lead comes from Amazon's own tests, the US price is $1.10/$3.30, and the custom license has conditions including a $20 million revenue clause for resellers. Practical move: send one real task to Ergo, log tokens in and out, and compare cost per completed job against your current model before moving volume.</p>
+<p class="meta">Source: <a href="https://techfastforward.com/articles/amazon-ergo-releases-1-1t-coding-model-at-1-per-million">Amazon Ergo release analysis</a></p>
+
+<h2>2. Claude Managed Agents on Bedrock: no extra fee for the agent layer</h2>
+<p>AWS and Anthropic announced Claude Managed Agents for Amazon Bedrock on December 3, 2026, a fully managed service for long-running autonomous Claude agents that plan tasks, write and execute code, and call tools on their own. All inputs and outputs stay inside the AWS environment and access uses your existing AWS identity and permission system. The service itself carries no additional charge: you pay only for the Claude model usage and the AWS resources consumed. It is available across 14 regions in North and South America, Europe and Asia Pacific, with target use cases including legacy system modernization, security incident response, research experiments and audit evidence collection. Practical move: if you currently pay a separate platform fee just to keep an agent alive, this is the layer to test first, with your own IAM boundaries and a hard spending cap.</p>
+<p class="meta">Source: <a href="https://news.qq.com/rain/a/20261203A0AG3300">AWS Bedrock managed agent launch coverage</a></p>
+
+<h2>3. n8n Nod: a free Apache-2.0 personal agent that reuses your existing subscription</h2>
+<p>n8n Labs released Nod, an open-source personal AI agent under Apache 2.0, as a standalone app that needs no n8n workflow knowledge. In a widely shared December 2026 walkthrough, Tech With Tim deployed it on a 24/7 cloud VPS rather than a laptop, connected Gmail, Calendar, Drive, Sheets, Docs and Slack through Composio, and logged in with an existing ChatGPT subscription instead of buying a separate API budget. A local desktop client connects to the server, so the same always-on assistant with shared memory answers from a phone via Telegram or WhatsApp. The comparison point matters: closed computer-use assistants run $20 to $200 a month and bind you to one model and one cloud. Practical move: isolate any agent that clicks on your behalf on a disposable server you can shut down instantly, and keep approval gates on anything that sends messages or spends money.</p>
+<p class="meta">Source: <a href="https://news.qq.com/rain/a/20261203A0D18K00">Nod open-source agent walkthrough</a></p>
+
+<h2>4. Astral ty 1.0: 24x faster Python checks after OpenAI switched</h2>
+<p>Astral released version 1.0 of ty, a Python type checker written in Rust, on December 3, 2026. OpenAI moved its own checking to ty and reports checks running 24 times faster with 73% less memory, with a drop-in path to replace existing type-checking toolchains. This is the boring-but-expensive part of an agent loop: every time a coding agent changes files, something has to verify them, and a slow checker turns into wasted wall-clock time and repeated model calls. Practical move: put a fast deterministic checker directly in the agent's feedback path so bad edits are caught locally before another paid model turn is spent debugging them.</p>
+<p class="meta">Source: <a href="https://www.ithome.com.tw/news/180953">Astral ty 1.0 coverage</a></p>
+
+<h2>5. Exa Decisions: typed answers for automation, no extra fee</h2>
+<p>Exa added Decisions to its Search API on December 3, 2026. One request can ask up to 100 questions and returns typed boolean, single-choice or multi-choice answers with calibrated probabilities from the Jev model, plus a refusal state when retrieved evidence is too weak. There is no additional charge. For workflow builders this removes the parsing layer: application code branches on a numeric field and threshold instead of scraping free text from a language model, and weak evidence becomes an explicit state rather than a confident-sounding guess. Practical move: replace any "did X happen?" text-classification step in your automations with a typed decision call, test representative queries first, and set your production threshold from those tests.</p>
+<p class="meta">Source: <a href="https://exa.ai/blog/exa-decisions">Exa Decisions announcement</a></p>
+
+<h2>Automation tip of the day: price the job, not the token</h2>
+<div class="tip">Most agent budgets leak in the loop around the model. (1) Route long multi-step jobs to a cheap open-weight executor and compare cost per completed task, not price per token. (2) Use free or no-extra-fee orchestration layers instead of paying a platform just to keep an agent alive. (3) Let deterministic tools do deterministic work: fast local checks and typed decisions consume zero model tokens. (4) Isolate any agent that can click, send or spend on a disposable environment you can shut down instantly. (5) Keep a per-run spend cap, a retry limit and a human approval gate in front of every action that edits files, moves money or contacts a customer.</div>
+<div class="sponsor">
+<strong style="color:#fff;font-size:18px;">Supported by</strong><br><br>
+<p>Cut your AI bills with hands-off automations and ready-made digital products:</p>
+<ul>
+<li><a href="https://ai-gumroad-products.vercel.app/">AI automation toolkits &amp; prompts on Gumroad</a></li>
+<li><a href="https://ko-fi.com/aidaily">Buy me a coffee on Ko-fi</a></li>
+<li><a href="https://buymeacoffee.com/felovery">Support on Buy Me a Coffee</a></li>
+</ul>
+<p class="meta">AI Nexus Daily is independent. Sponsor links help keep the newsletter free.</p>
+</div>
+<p class="footer">Some links are affiliate links; they cost you nothing and help keep this newsletter free.</p></div>
+<div class="nl-promo" style="margin:28px 0;padding:18px 20px;border:1px solid #2a2a40;border-radius:12px;background:#0f1020;color:#e5e7eb;font-family:system-ui,Arial">
+  <div style="font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#a78bfa;margin-bottom:6px">Sponsor &middot; AI Automation Daily</div>
+  <p style="margin:0 0 10px;line-height:1.6"><strong>Need this built for you?</strong> We design done-for-you AI automation &mdash; WhatsApp outreach, faceless video pipelines, content &amp; SEO engines, custom agents &mdash; that runs 24/7 at $0. <a href="mailto:felovery@gmail.com?subject=AI%20Automation%20project" style="color:#34d399">Email us &rarr;</a></p>
+  <p style="margin:0;font-size:14px"><a href="https://ai-gumroad-products.vercel.app/" target="_blank" rel="noopener" style="color:#fbbf24">&#128722; Free AI Kits</a> &nbsp;&middot;&nbsp; <a href="https://ko-fi.com/aidaily" target="_blank" rel="noopener" style="color:#fff">&#9749; Support on Ko-fi</a> &nbsp;&middot;&nbsp; <a href="https://buymeacoffee.com/felovery" target="_blank" rel="noopener" style="color:#ffd700">&#9749; Buy Me a Coffee</a></p>
+</div>
+<p style="font-size:12px;color:#9aa0aa;margin-top:8px">Some links are affiliate links; they cost you nothing and help keep this newsletter free.</p>
+</body></html>
