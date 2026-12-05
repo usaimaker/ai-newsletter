@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Automation Daily - December 5, 2026</title>
+<style>body{background:#0b0c16;color:#e5e7eb;font-family:system-ui,Arial,sans-serif;line-height:1.6;margin:0;padding:24px}.wrap{max-width:780px;margin:0 auto}h1{color:#a78bfa;font-size:28px}h2{color:#34d399;font-size:19px;margin-top:30px}a{color:#fbbf24}.tip{margin-top:28px;padding:18px 20px;border-left:4px solid #34d399;background:#121428;border-radius:8px}.sponsor{margin-top:30px;padding:18px 20px;border:1px solid #2a2a40;border-radius:12px;background:#0f1020}.meta,.footer{font-size:12px;color:#9aa0aa}p{margin:12px 0}</style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9959815194191047" crossorigin="anonymous"></script>
+</head>
+<body><div class="wrap">
+<h1>AI Automation Daily - December 5, 2026</h1>
+<p>Today's theme: hand off, do not re-route. Five fresh findings that cut agent bills by passing work to a cheaper model once, delegating tool-heavy chores locally, stripping expensive scaffolding, and catching a price move that quietly makes cached tokens dearer. All figures below are researcher, vendor or publisher claims, not independently audited savings.</p>
+
+<h2>1. AgentBaton: one clean handoff cuts API cost 65.9% on average</h2>
+<p>A new handoff study reported on December 5, 2026 evaluated when an expensive reasoning model should pass a long job to a cheaper one. Across DeepSWE v1.1 and Terminal-Bench 2.1, the one-time handoff policy saved 65.9% of API cost on average while accuracy mostly held or improved. Kimi K3 handing off to Qwen 3.8 27B scored 72.6% versus 73.5% solo, while cost fell from $4.73 to $1.28, a 72.9% cut. Claude Opus 5 handing off to GPT-5.6 Luna actually rose from 67.3% to 76.1% accuracy while cost dropped from $9.91 to $2.92, a 70.5% cut. Notably, one handoff beat per-round model routing by a further 46.7% to 86.6% in cost, because constant switching accumulates correction overhead. Practical move: pick a single handoff point in your workflow, for example after planning is complete, and stop re-deciding the model every step.</p>
+<p class="meta">Source: <a href="https://news.qq.com/rain/a/20261205A0CCU100">AgentBaton handoff study coverage</a></p>
+
+<h2>2. Delegent: keep the frontier brain, hire a tiny local helper</h2>
+<p>Researchers at the University of Waterloo tested a frontier lead model, GPT-6.1 Sol inside Claude Code, delegating reading, tests and corpus searches to a small local model such as Qwen3.8-27B-FP8 or MiniCPM5-2B. On DeepSWE the lead alone solved 29 of 50 tasks at $2.11 each; with the 27B helper it solved the same 29 for about 33% of the cost, and with the 2B helper it solved 30 for 34%. Across 694 search questions both setups answered 663 correctly at 41% of the frontier-only spend. Even pricing the helper at third-party API rates, total cost landed at 38% to 57% of frontier-only, about $0.81 versus $2.11 per DeepSWE task. The trade-off is speed: delegation roughly doubled median time on short coding tasks, from 25 to 38 minutes. Practical move: delegate tool-heavy legwork only on jobs where wall-clock time is cheap and token spend is not.</p>
+<p class="meta">Source: <a href="https://www.hackrlife.com/p/ai-agent-costs-literature-review">AI agent cost literature review</a></p>
+
+<h2>3. Freehand harness: 5.1 points better at 49% lower cost with less scaffolding</h2>
+<p>A harness called Freehand, reported on December 5, 2026, gives a model just a shell, memory and a usage meter instead of fixed prompts, large tool suites and hard timeouts. Tested across five task domains and three frontier model families, it scored 5.1 points higher on average than each model's own first-party harness, at 49% lower cost and 17% to 62% faster runtimes. It beat Codex, Claude Code, Gemini CLI, OpenCode, Pi and DeepSeek Harness in all 11 tested settings. The important caveat for small shops: weaker, lower-tier models still did better with traditional preset harnesses. Practical move: strip the scaffolding for your strongest model, keep it for the cheap model doing narrow work, and measure both before standardising.</p>
+<p class="meta">Source: <a href="https://gokawiil.com/article/375819">Freehand harness results</a></p>
+
+<h2>4. Ergo 1.0 gets cheaper per token on December 5, but cached input rises</h2>
+<p>BenchLeader's December 5, 2026 price refresh recorded nine changes, including a cut for Amazon Ergo 1.0 across its max, xhigh and standard tiers. Input fell from $0.90 to $0.80 per million tokens, an 11% drop, and output fell from $2.70 to $2.50, a 7% drop. Cached input, however, went the other way, from $0.027 to $0.030 per million, an 11% increase. For agent workflows that hammer the cache with repeated context, that reversal matters more than the headline input cut. Practical move: re-run last month's cost comparison with today's numbers; if your workload is cache-heavy rather than output-heavy, the cheaper sticker price may not lower your actual bill.</p>
+<p class="meta">Source: <a href="https://www.benchleader.com/blog/digest-2026-12-05">BenchLeader daily price digest</a></p>
+
+<h2>5. Dani: a free local agent team with no account and no subscription</h2>
+<p>Dan Lab in Bangalore opened an early preview of Dani, a free team of AI agents that runs on your own computer. A chief agent splits a goal and hands parts to researcher, writer and developer agents that use your files, apps and browser with permission. Files, apps and logins stay on the machine rather than being uploaded to a cloud runner. You can pick a different model per agent from ChatGPT, Claude, Grok or OpenCode, and OpenCode's free models work with no account at all. It is available now for macOS 13+, Windows and Android, with Linux and iOS coming. Practical move: trial one routine, multi-step chore such as weekly research or file cleanup on a spare machine, and keep approval in place before any agent clicks, sends or spends.</p>
+<p class="meta">Source: <a href="https://dev.to/danlab/dani-a-free-team-of-ai-agents-that-works-on-your-own-computer-early-preview-5g1m">Dani early preview announcement</a></p>
+
+<div class="tip">
+<h2>6. Automation tip of the day: hand off once, then stop fiddling</h2>
+<div>Price the finished job, not the token. (1) Decide one handoff point from your expensive planner to a cheap executor and leave it there; per-round model switching cost more than a single handoff in the reported study. (2) Send tool-heavy chores to a small local or sub-cent model and keep core decisions with the strong model. (3) Strip heavy scaffolding only for frontier models; keep guardrails and preset tools for weaker ones. (4) Re-check cached-input prices before celebrating an input-price cut, since cache-heavy agents can pay more. (5) Keep a per-run spend cap, a retry limit and a human approval gate on every agent that can click, send or spend. And measure before trimming context: a large 2026 study found that removing old tool outputs raised cost by 38% to 116% when cached input was ten times cheaper, because it broke the cached prefix.</div>
+</div>
+<div class="sponsor">
+<strong style="color:#fff;font-size:18px;">Supported by</strong><br><br>
+<p>Cut your AI bills with hands-off automations and ready-made digital products:</p>
+<ul>
+<li><a href="https://ai-gumroad-products.vercel.app/">AI automation toolkits &amp; prompts on Gumroad</a></li>
+<li><a href="https://ko-fi.com/aidaily">Buy me a coffee on Ko-fi</a></li>
+<li><a href="https://buymeacoffee.com/felovery">Support on Buy Me a Coffee</a></li>
+</ul>
+<p class="meta">AI Nexus Daily is independent. Sponsor links help keep the newsletter free.</p>
+</div>
+<p class="footer">Some links are affiliate links; they cost you nothing and help keep this newsletter free.</p></div>
+<div class="nl-promo" style="margin:28px 0;padding:18px 20px;border:1px solid #2a2a40;border-radius:12px;background:#0f1020;color:#e5e7eb;font-family:system-ui,Arial">
+  <div style="font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#a78bfa;margin-bottom:6px">Sponsor &middot; AI Automation Daily</div>
+  <p style="margin:0 0 10px;line-height:1.6"><strong>Need this built for you?</strong> We design done-for-you AI automation &mdash; WhatsApp outreach, faceless video pipelines, content &amp; SEO engines, custom agents &mdash; that runs 24/7 at $0. <a href="mailto:felovery@gmail.com?subject=AI%20Automation%20project" style="color:#34d399">Email us &rarr;</a></p>
+  <p style="margin:0;font-size:14px"><a href="https://ai-gumroad-products.vercel.app/" target="_blank" rel="noopener" style="color:#fbbf24">&#128722; Free AI Kits</a> &nbsp;&middot;&nbsp; <a href="https://ko-fi.com/aidaily" target="_blank" rel="noopener" style="color:#fff">&#9749; Support on Ko-fi</a> &nbsp;&middot;&nbsp; <a href="https://buymeacoffee.com/felovery" target="_blank" rel="noopener" style="color:#ffd700">&#9749; Buy Me a Coffee</a></p>
+</div>
+<p style="font-size:12px;color:#9aa0aa;margin-top:8px">Some links are affiliate links; they cost you nothing and help keep this newsletter free.</p>
+</body></html>
