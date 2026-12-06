@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI Automation Daily - December 6, 2026</title>
+<style>
+body{background:#0b0c18;color:#e5e7eb;font-family:system-ui,Arial;margin:0;padding:24px}
+.wrap{max-width:760px;margin:0 auto}
+h1{color:#a78bfa;font-size:28px}h2{color:#34d399;font-size:19px;margin-top:30px}a{color:#fbbf24}
+.tip{margin-top:28px;padding:18px 20px;border-left:4px solid #34d399;background:#121428;border-radius:8px}
+.sponsor{margin-top:30px;padding:18px 20px;border:1px solid #2a2a40;border-radius:12px;background:#0f1020}
+.meta,.footer{font-size:12px;color:#9aa0aa}p{margin:12px 0}
+</style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9959815194191047" crossorigin="anonymous"></script>
+</head>
+<body><div class="wrap">
+<h1>AI Automation Daily - December 6, 2026</h1>
+<p>Today's theme: compress the noise, keep the signal. Five fresh findings that cut agent bills by shrinking tool output without losing recoverability, routing long jobs to a cheap open model, changing instructions mid-session without breaking the cache, monitoring agents against policy, and turning to new free or batch-priced model tiers. All figures below are researcher, vendor or publisher claims, not independently audited savings.</p>
+
+<h2>1. Pithio: locally compress tool output, cut tokens and raise accuracy</h2>
+<p>Show HN on December 6, 2026 introduced Pithio, an open-source local tool that shortens what coding agents receive from terminals, APIs, logs and web pages before it reaches the model. It labels what was omitted and keeps the original retrievable locally for one day, under Apache 2.0. Developer-reported tests with Claude Haiku found 29% fewer input tokens with accuracy rising from 86.5% to 91.8% on 171 developer-tool questions, and 60% fewer tokens with accuracy rising from 57.4% to 74.1% on 54 system-log questions. These are selected early benchmarks, not independent validation. Practical move: if your agent loops on noisy logs, compress the feed locally and keep the raw copy one click away instead of paying full context on every turn.</p>
+<p class="meta">Source: <a href="https://ainews.leverageai.com.au/case/pithio-local-agent-context-compression">Pithio launch coverage</a></p>
+
+<h2>2. Qwen4-35B-A3B: a cheap open model for long agent tasks</h2>
+<p>Alibaba released Qwen4-35B-A3B on December 5, 2026 under Apache 2.0: a multimodal MoE activating 3B of 35B parameters, native 1,048,576-token context, and a hybrid linear/sparse attention design its team says runs local inference 4.8x faster than Qwen3.8-27B. It is on Ollama and can be wired into Claude Code or Hermes Agent. Artificial Analysis ranks it around 25 on the Intelligence Index, top in its sub-150B size class, while one tracker lists roughly $0.55 per task, about 6x cheaper than its predecessor. In an Agent Arena sample of 4,500 real sessions it scored 1087, near Qwen3.8-Max, but at about $0.10 median cost per task versus $1.67, a roughly 94% gap. Practical move: route long, well-specified tasks to this local or cheap tier and reserve the frontier model for the hard judgment calls.</p>
+<p class="meta">Source: <a href="https://airebao.com/daily">Qwen4 open-source coverage</a></p>
+
+<h2>3. Gemini API adds mid-session system instructions without breaking cache</h2>
+<p>Google's Gemini API rolled out a system_input step that lets you change system instructions or add and remove tools at any turn, while earlier turns stay cached. Reported on December 5, 2026, the typical pattern is switching from plan mode to build mode mid-conversation or dynamically attaching an MCP tool only when needed. Practical move: instead of stuffing every tool schema and instruction into the opening prompt, start lean and mount only what the current phase needs; cached prefix tokens are not discarded, so you pay for the new instruction, not a full re-send.</p>
+<p class="meta">Source: <a href="https://agihunt.info/daily/latest">Gemini API update coverage</a></p>
+
+<h2>4. AWS Greenlight and the economics of fewer tool calls</h2>
+<p>At re:Invent on December 6, 2026 AWS introduced Greenlight, a monitoring tool that checks agent actions against predefined company policies, alongside its open-weight Ergo coding model. AWS also made the cost case in a concrete way: two agents answering the same question over the same data differed sharply. One took 18 tool calls and returned the wrong answer, 8 invoices overdue; another took a single API call, returned the correct 9, and used under 25% of the tokens. The framing, called Agent Economics, is that fewer wrong inferences and fewer tool calls can matter more than a lower token price. Practical move: instrument tool-call count per task and treat a falling call count as a real saving, not just a cleanup metric.</p>
+<p class="meta">Source: <a href="https://www.toutiao.com/article/7714895967955042850/">AWS re:Invent Agent Economics coverage</a> and <a href="https://theworldofai.org/ai-news/84eff237">Greenlight coverage</a></p>
+
+<h2>5. New price and tier moves: Kimi K3.1 Pro, MiniMax M4, free ERNIE flash</h2>
+<p>Moonshot shipped Kimi K3.1 Pro with a 1M-token context window and batch inference at 60% of standard price, while its K2 line goes offline by late December, pushing users to migrate. MiniMax released M4 at an Artificial Analysis intelligence index of 47, matching Kimi K3.1 Pro at about $1.74 per task, less than half the rival's cost. Baidu listed ernie-5.5-flash-preview at $0 per million tokens on OpenRouter as of December 5, 2026, a fully free tier. DeepSeek put flash cache-miss input at $0.15 per million off-peak. Practical move: batch what can wait, and keep a free or near-free tier as the default for classification and routing steps.</p>
+<p class="meta">Source: <a href="http://about.geekpark.net/overnight/2026-12-06">model price roundup</a></p>
+
+<div class="tip">
+<strong style="color:#34d399;font-size:17px;">Automation tip of the day: price the finished job, not the token.</strong>
+<p>Four cheap levers, in order: (1) shrink what the model reads locally and keep the original recoverable, as Pithio does; (2) route long, well-specified jobs to a sub-dollar open model and reserve the frontier for judgment; (3) change instructions and tools mid-session without discarding the cached prefix; (4) count tool calls per task and cut the wrong ones first. Then put classification and routing on a free or batch tier. Start with one workflow, measure cost per completed task before and after, and keep a human approval gate on anything that spends money.</p>
+</div>
+
+<div class="sponsor">
+<strong style="color:#fff;font-size:18px;">Supported by</strong><br><br>
+<p>Cut your AI bills with hands-off automations and ready-made digital products:</p>
+<ul>
+<li><a href="https://ai-gumroad-products.vercel.app/">AI automation toolkits &amp; prompts on Gumroad</a></li>
+<li><a href="https://ko-fi.com/aidaily">Buy me a coffee on Ko-fi</a></li>
+<li><a href="https://buymeacoffee.com/felovery">Support on Buy Me a Coffee</a></li>
+</ul>
+<p class="meta">AI Nexus Daily is independent. Sponsor links help keep the newsletter free.</p>
+</div>
+<p class="footer">Some links are affiliate links; they cost you nothing and help keep this newsletter free.</p></div>
+<div class="nl-promo" style="margin:28px 0;padding:18px 20px;border:1px solid #2a2a40;border-radius:12px;background:#0f1020;color:#e5e7eb;font-family:system-ui,Arial">
+  <div style="font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#a78bfa;margin-bottom:6px">Sponsor &middot; AI Automation Daily</div>
+  <p style="margin:0 0 10px;line-height:1.6"><strong>Need this built for you?</strong> We design done-for-you AI automation &mdash; WhatsApp outreach, faceless video pipelines, content &amp; SEO engines, custom agents &mdash; that runs 24/7 at $0. <a href="mailto:felovery@gmail.com?subject=AI%20Automation%20project" style="color:#34d399">Email us &rarr;</a></p>
+  <p style="margin:0;font-size:14px"><a href="https://ai-gumroad-products.vercel.app/" target="_blank" rel="noopener" style="color:#fbbf24">&#128722; Free AI Kits</a> &nbsp;&middot;&nbsp; <a href="https://ko-fi.com/aidaily" target="_blank" rel="noopener" style="color:#fff">&#9749; Support on Ko-fi</a> &nbsp;&middot;&nbsp; <a href="https://buymeacoffee.com/felovery" target="_blank" rel="noopener" style="color:#ffd700">&#9749; Buy Me a Coffee</a></p>
+</div>
+<p style="font-size:12px;color:#9aa0aa;margin-top:8px">Some links are affiliate links; they cost you nothing and help keep this newsletter free.</p>
+</body></html>
