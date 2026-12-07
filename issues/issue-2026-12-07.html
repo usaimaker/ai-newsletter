@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Automation Daily - December 7, 2026</title>
+<style>body{background:#0a0a12;color:#e5e7eb;font-family:system-ui,Arial,sans-serif;line-height:1.6;margin:0;padding:24px}.wrap{max-width:780px;margin:0 auto}h1{color:#a78bfa;font-size:28px}h2{color:#34d399;font-size:19px;margin-top:30px}a{color:#fbbf24}.tip{margin-top:28px;padding:18px 20px;border-left:4px solid #34d399;background:#121428;border-radius:8px}.sponsor{margin-top:30px;padding:18px 20px;border:1px solid #2a2a40;border-radius:12px;background:#0f1020}.meta,.footer{font-size:12px;color:#9aa0aa}p{margin:12px 0}</style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9959815194191047" crossorigin="anonymous"></script>
+</head>
+<body><div class="wrap">
+<h1>AI Automation Daily - December 7, 2026</h1>
+<p>Today's theme: put a gate in front of the loop. Five fresh findings that cut agent spend before a model is called - budget ceilings at the gateway, orchestration that reviews its own code, a harness that deletes its own scaffolding, desktop control without an API, and subscriptions you already pay for. All figures below are researcher, vendor or publisher claims, not independently audited savings.</p>
+
+<h2>1. Amazon Bedrock Gateway enforces dollar budgets before the model runs</h2>
+<p>At re:Invent 2026, announced December 7, AWS introduced Amazon Bedrock Gateway and smart routing, both in invite-only preview. Gateway lets you set a dollar spending ceiling per user, per group or per IAM role; requests are stopped before they reach a model once the cap is hit. Every change is logged in CloudTrail and every response reports remaining budget. Smart routing sends each request to the model in a family best matched to the task, which AWS says delivered comparable answer quality at costs as low as half of always using the strongest model. For agent workloads, where step count and therefore inference spend are unpredictable, a hard cap enforced ahead of inference is far more reliable than a polite instruction in a prompt asking the agent to be economical.</p>
+<p class="meta">Source: <a href="https://www.prnasia.com/story/559429-1.shtml">Amazon Bedrock Gateway and smart routing announcement</a></p>
+
+<h2>2. Copilot Fusion Max takes the coding-agent crown at roughly one third the cost</h2>
+<p>Artificial Analysis Coding Agent Index v2.1, reported December 7, put GitHub Copilot CLI with Copilot Fusion Max first at 60 points, ahead of Antigravity CLI with Gemini 4 Neon at 59 and Claude Code with Claude Fable 5.2 at 58. Fusion is not a new model; it is a dispatcher that can run one model, escalate step by step, or have one model write code while another reviews it, drawing on OpenAI, Anthropic and Google models. Satya Nadella said on December 5 that per-task cost can fall by up to 67%. The evaluator's own figures put Fusion Max at about $4.13 of API usage per task versus $12.61 for Claude Code with Opus 5.5 Max. That is the benchmark's task mix, not your invoice, but the design lesson travels: a cheap reviewer in the loop can beat one expensive model doing everything.</p>
+<p class="meta">Source: <a href="https://news.qq.com/rain/a/20261207A046YK00">Copilot Fusion Index v2.1 coverage</a></p>
+
+<h2>3. Freehand: a 200-word harness that beat first-party tools by 5.1 points at half the price</h2>
+<p>Microsoft Research and collaborators released Freehand under MIT (arXiv 2612.02442, on PyPI). Its entire runtime description is about 200 words with no workflow rules, one tool - bash with a model-chosen timeout - and a conversation transcript the model edits itself. Each turn ends with a meter showing context size, tokens, cost and elapsed time, but the harness does not tell the model what to do with them. Across 11 settings on five benchmarks, the authors report an average 5.1 point gain and cost per task falling from $7.34 to $3.73, a 49% cut, with runs 17% to 62% faster. Static prompt prefix dropped from 5.2K-15.1K tokens to about 0.35K. Their sharpest example: a fixed 30-second timeout turned a minutes-long job into 334 polling rounds and more than ten times the cost. Two caveats matter: first-party harnesses still won with smaller models, and the alpha release has no sandbox or approval prompt, so run it with least privilege.</p>
+<p class="meta">Source: <a href="https://web-observer.com/microsoft-freehand-agent-harness-2026">Freehand harness overview and results</a></p>
+
+<h2>4. Claude Computer Use drops the beta header: 17 desktop actions in one line</h2>
+<p>On day six of Advent of Claude, Anthropic simplified Computer Use access. Developers add a single declaration, computer_toolset_20260801, to the tools array and no longer need a beta header. Claude can then perform 17 desktop actions including clicking, typing and screenshots. That matters for automation because a great deal of business software still has no API: legacy dashboards, desktop accounting tools and internal Windows apps can now be driven by a script instead of a human. The practical guardrail is the same as for any agent with a mouse: keep it away from buttons that send, pay or delete until a human approves, and give it its own low-privilege desktop session.</p>
+<p class="meta">Source: <a href="https://www.communeify.com/tw/blog/ai-daily-latest">December 7 AI daily: Claude Computer Use update</a></p>
+
+<h2>5. Pool the subscriptions you already own before buying more tokens</h2>
+<p>Two open-source projects shipped this week around the same idea. Magpie, listed December 4, pools existing Claude, ChatGPT and Copilot subscriptions into one credit pool that agents can draw from, automatically switching to another subscription when one runs out. MCP SuperAssistant G, listed December 6, is a Chrome extension that turns Gemini and Google AI Studio into a local coding agent able to read and edit local projects and run commands using your existing subscription, with no separate API bill. Separately, an open-source agent audit published December 7 found MIT or Apache-2.0 options such as OpenClaw, Hermes Agent, goose and OpenHands all usable without writing code. Before adding another metered API key, check whether the flat-rate plans already on your card can be routed through a harness.</p>
+<p class="meta">Source: <a href="https://aionradar.com/weekly/model-releases">Weekly open-source agent and tool releases</a></p>
+
+<div class="tip">
+<strong>Automation tip of the day: gate the loop, do not scold the model.</strong>
+(1) Enforce a hard dollar ceiling per user or per run ahead of inference, not as a suggestion in the prompt. (2) Route routine steps to the cheapest model that passes, and reserve frontier reasoning for planning and review. (3) Let the agent set its own timeouts; a fixed short timeout can turn one job into hundreds of billable polls. (4) Keep a human approval gate on every agent that can click, send or spend, especially now that desktop control is one line away. (5) Measure cost per completed task, not tokens per call, and re-check cache prices whenever an input-price cut is announced.
+</div>
+<div class="sponsor">
+<strong style="color:#fff;font-size:18px;">Supported by</strong><br><br>
+<p>Cut your AI bills with hands-off automations and ready-made digital products:</p>
+<ul>
+<li><a href="https://ai-gumroad-products.vercel.app/">AI automation toolkits &amp; prompts on Gumroad</a></li>
+<li><a href="https://ko-fi.com/aidaily">Buy me a coffee on Ko-fi</a></li>
+<li><a href="https://buymeacoffee.com/felovery">Support on Buy Me a Coffee</a></li>
+</ul>
+<p class="meta">AI Nexus Daily is independent. Sponsor links help keep the newsletter free.</p>
+</div>
+<p class="footer">Some links are affiliate links; they cost you nothing and help keep this newsletter free.</p></div>
+<div class="nl-promo" style="margin:28px 0;padding:18px 20px;border:1px solid #2a2a40;border-radius:12px;background:#0f1020;color:#e5e7eb;font-family:system-ui,Arial">
+  <div style="font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#a78bfa;margin-bottom:6px">Sponsor &middot; AI Automation Daily</div>
+  <p style="margin:0 0 10px;line-height:1.6"><strong>Need this built for you?</strong> We design done-for-you AI automation &mdash; WhatsApp outreach, faceless video pipelines, content &amp; SEO engines, custom agents &mdash; that runs 24/7 at $0. <a href="mailto:felovery@gmail.com?subject=AI%20Automation%20project" style="color:#34d399">Email us &rarr;</a></p>
+  <p style="margin:0;font-size:14px"><a href="https://ai-gumroad-products.vercel.app/" target="_blank" rel="noopener" style="color:#fbbf24">&#128722; Free AI Kits</a> &nbsp;&middot;&nbsp; <a href="https://ko-fi.com/aidaily" target="_blank" rel="noopener" style="color:#fff">&#9749; Support on Ko-fi</a> &nbsp;&middot;&nbsp; <a href="https://buymeacoffee.com/felovery" target="_blank" rel="noopener" style="color:#ffd700">&#9749; Buy Me a Coffee</a></p>
+</div>
+<p style="font-size:12px;color:#9aa0aa;margin-top:8px">Some links are affiliate links; they cost you nothing and help keep this newsletter free.</p>
+</body></html>
