@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Automation Daily - December 8, 2026</title>
+<style>body{background:#0a0a12;color:#e5e7eb;font-family:system-ui,Arial,sans-serif;line-height:1.6;margin:0;padding:24px}.wrap{max-width:780px;margin:0 auto}h1{color:#a78bfa;font-size:28px}h2{color:#34d399;font-size:19px;margin-top:30px}a{color:#fbbf24}.tip{margin-top:28px;padding:18px 20px;border-left:4px solid #34d399;background:#121428;border-radius:8px}.sponsor{margin-top:30px;padding:18px 20px;border:1px solid #2a2a40;border-radius:12px;background:#0f1020}.meta,.footer{font-size:12px;color:#9aa0aa}p{margin:12px 0}</style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9959815194191047" crossorigin="anonymous"></script>
+</head>
+<body><div class="wrap">
+<h1>AI Automation Daily - December 8, 2026</h1>
+<p>Today's theme: price the loop, not the model. Five fresh findings that put the cheap steps where the volume is - a dispatcher that routes each turn, a free one-million-context model for the boring 35 of 40 steps, a skill that compresses what the model reads, a harness that deletes its own scaffolding, and a self-hosted agent that costs almost nothing while idle. All figures below are researcher, vendor or publisher claims, not independently audited savings.</p>
+
+<h2>1. Copilot Fusion goes GA: number one agent at roughly one third the cost</h2>
+<p>GitHub announced on December 7 that Copilot Fusion has moved from the Project HydraFusion research preview to general availability on all Copilot plans. Fusion is not a new model. It is a dispatcher that picks models turn by turn, offers Standard, High and Max effort levels, and uses Single, Cascade and Critique workflows - letting a cheap model do the routine step and escalating only the hard one. On the Artificial Analysis Coding Agent Index v2.1, Fusion Max ranked first of 17 agents at 60 points, about $4.13 of API usage per task versus $12.61 for Claude Code with Opus 5.5 Max, a 67% gap. Terminal-Bench 4.1 put it at 71.2%, and GitHub says per-task cost fell 57% to 88% against frontier baselines. To keep multi-model switching from blowing up the cache bill, one root model holds the conversation context. Paid plans get 30% off Fusion model costs through December 31, 2026. That benchmark is a task mix, not your invoice, but the design lesson is portable: a cheap reviewer in the loop beats one expensive model doing everything.</p>
+<p class="meta">Source: <a href="https://studio.aisa.one/explore/en/ai-daily/2026-12-08">AI Daily, December 8 - GitHub Copilot Fusion GA</a></p>
+
+<h2>2. Vercel's free stealth model Tinsel Alpha is built for the boring steps</h2>
+<p>On December 4 a nameless model called stealth/tinsel-alpha appeared on Vercel AI Gateway, free while hidden. It carries a one-million-token context with up to one million tokens of output, accepts text, images and PDFs, supports tool calls and several reasoning levels, and runs at about 152 tokens per second with a 2.6-second P50 first token. Vercel's own guidance is the interesting part: in a multi-model workflow, let a strong reasoning model plan and handle the hard parts, and hand focused edits, tool calls and document extraction to Tinsel Alpha. An agent loop of 40 steps is often 35 mechanical reads, one-line edits and test summaries that you currently pay frontier prices for. Setup is npx vercel ai-gateway setup and then select stealth/tinsel-alpha, or set model: 'stealth/tinsel-alpha' in the AI SDK. Gateway adds no markup, and new users without a payment method get $5 of credit every 30 days. Note the catch: free while hidden, so do not build a permanent budget around it.</p>
+<p class="meta">Source: <a href="https://1k.com.cn/news/2026-12-05-tinsel-alpha-free-stealth-model">Tinsel Alpha model details and setup</a></p>
+
+<h2>3. Caveman v4.0 cuts what the model reads, not just what it writes</h2>
+<p>Caveman is a free, open-source skill and local proxy for Claude Code, Codex, Gemini CLI and OpenCode that reduces coding-agent token use through terse replies, compressed tool output and per-ask model routing. Version 4.0, updated December 5, bundles six switchable parts: terse voice, input compression for logs and JSON, CSV, YAML and test output, automatic model and effort routing, reusable scripts, waste fixes and compressed browsing. Install with npx @caveman-ai/cli@latest, or add just the skill with npx skills add JuliusBrussee/caveman -g. The README publishes its own benchmarks with caveats, including that HTML has no compressor yet and that shorter output saves nothing on per-request pricing - where you save is on the input you stop sending. Auto routing needs a free account and the CLI needs Node.js 22.13 or newer. Treat the savings as the maker's numbers, and measure cost per completed task on your own workload before switching.</p>
+<p class="meta">Source: <a href="https://agentshipped.dev/tools/juliusbrussee-caveman">Caveman v4.0 tool listing and benchmarks</a></p>
+
+<h2>4. Microsoft Freehand: a 200-word harness that beat the official ones by 5.1 points</h2>
+<p>Microsoft Research open-sourced Freehand under MIT on December 1, with a paper at arXiv 2612.02442. The entire harness is a roughly 200-word runtime description, one bash tool, a conversation history the model edits itself, and a meter showing context, cost and time. Default auto-compaction is off. Across 11 settings on five benchmarks with GPT-6 Astra, Claude Opus 5.5 and Gemini 4 Carbon, it scored highest at the lowest cost in every setting, averaging 5.1 points higher at 49% lower cost than first-party harnesses. The ablation is the real finding: putting Codex's prompt and 22 tools back into the loop dropped the score 2.5 to 3.8 points and raised cost 53% to 68%. The static prefix shrinks from roughly 5.2K to 15.1K tokens down to about 0.35K, and that difference multiplies across every turn. The honest limits matter: it is alpha with no sandbox and no approval prompt, and on mid-tier models the official harnesses won by 5.1 to 6.7 points. The takeaway is not "use Freehand" but "audit what your harness adds before you add rule number 50."</p>
+<p class="meta">Source: <a href="https://www.toutiao.com/a7716584168033042994">Freehand paper and ablation results</a></p>
+
+<h2>5. hope-agent: a self-hosted Rust agent that costs almost nothing at idle</h2>
+<p>Updated December 8, hope-agent is an MIT-licensed, Rust-built desktop AI agent with persistent memory, autonomous goals, dynamic multi-agent workflows and a headless mode for running on a NAS or cloud server. It reaches you through whichever chat app you already use, and prebuilt installers cover Windows, Linux and macOS so there is no compile step. Because it is self-hosted rather than a per-seat service, the running cost is the machine you point it at - a $5 VPS is enough, and idle cost is near zero. That makes it a practical option for recurring, unglamorous jobs you would otherwise pay a hosted agent platform to run. The trade-off is that you own the operations: updates, credentials and the blast radius of an autonomous goal all sit with you. Start with a narrow, reversible task, keep secrets scoped, and put a spend cap on whatever model key it uses.</p>
+<p class="meta">Source: <a href="https://githubplay.com/app/shiwenwen/hope-agent">hope-agent project overview</a></p>
+
+<h2>Automation tip of the day</h2>
+<p class="tip">Price the finished loop, not the token. Split the work first: send the mechanical 35 of 40 steps to a free or cheap executor and reserve frontier reasoning for the five steps that need it. Then shrink what the model reads - compress tool output, and check whether your harness's static prefix and 20 unused tools are costing more than they help. For always-on jobs, a self-hosted runtime on a small VPS beats a per-seat subscription. Finally, gate the loop: a hard dollar cap, a human approval on anything that spends or writes, and one number you actually track - cost per completed task. Ignore any vendor's savings headline until you have measured that number on your own workload.</p>
+
+<div class="sponsor">
+<strong style="color:#fff;font-size:18px;">Supported by</strong><br><br>
+<p>Cut your AI bills with hands-off automations and ready-made digital products:</p>
+<ul>
+<li><a href="https://ai-gumroad-products.vercel.app/">AI automation toolkits &amp; prompts on Gumroad</a></li>
+<li><a href="https://ko-fi.com/aidaily">Buy me a coffee on Ko-fi</a></li>
+<li><a href="https://buymeacoffee.com/felovery">Support on Buy Me a Coffee</a></li>
+</ul>
+<p class="meta">AI Nexus Daily is independent. Sponsor links help keep the newsletter free.</p>
+</div>
+<p class="footer">Some links are affiliate links; they cost you nothing and help keep this newsletter free.</p></div>
+<div class="nl-promo" style="margin:28px 0;padding:18px 20px;border:1px solid #2a2a40;border-radius:12px;background:#0f1020;color:#e5e7eb;font-family:system-ui,Arial">
+  <div style="font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#a78bfa;margin-bottom:6px">Sponsor &middot; AI Automation Daily</div>
+  <p style="margin:0 0 10px;line-height:1.6"><strong>Need this built for you?</strong> We design done-for-you AI automation &mdash; WhatsApp outreach, faceless video pipelines, content &amp; SEO engines, custom agents &mdash; that runs 24/7 at $0. <a href="mailto:felovery@gmail.com?subject=AI%20Automation%20project" style="color:#34d399">Email us &rarr;</a></p>
+  <p style="margin:0;font-size:14px"><a href="https://ai-gumroad-products.vercel.app/" target="_blank" rel="noopener" style="color:#fbbf24">&#128722; Free AI Kits</a> &nbsp;&middot;&nbsp; <a href="https://ko-fi.com/aidaily" target="_blank" rel="noopener" style="color:#fff">&#9749; Support on Ko-fi</a> &nbsp;&middot;&nbsp; <a href="https://buymeacoffee.com/felovery" target="_blank" rel="noopener" style="color:#ffd700">&#9749; Buy Me a Coffee</a></p>
+</div>
+<p style="font-size:12px;color:#9aa0aa;margin-top:8px">Some links are affiliate links; they cost you nothing and help keep this newsletter free.</p>
+</body></html>
