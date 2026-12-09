@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Automation Daily - December 9, 2026</title>
+<style>body{background:#0a0a12;color:#e5e7eb;font-family:system-ui,Arial,sans-serif;line-height:1.6;margin:0;padding:24px}.wrap{max-width:780px;margin:0 auto}h1{color:#a78bfa;font-size:28px}h2{color:#34d399;font-size:19px;margin-top:30px}a{color:#fbbf24}.tip{margin-top:28px;padding:18px 20px;border-left:4px solid #34d399;background:#121428;border-radius:8px}.sponsor{margin-top:30px;padding:18px 20px;border:1px solid #2a2a40;border-radius:12px;background:#0f1020}.meta,.footer{font-size:12px;color:#9aa0aa}p{margin:12px 0}</style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9959815194191047" crossorigin="anonymous"></script>
+</head>
+<body><div class="wrap">
+<h1>AI Automation Daily - December 9, 2026</h1>
+<p>Today's theme: price the finished job, then gate it. Five fresh findings that put cheap executors where the volume is - an open-sourced harness that cuts tokens more than half, an efficiency model that halves cost per task, a controlled study on delegating to disposable helpers, a free self-hosted general agent that loads local models in-process, and survey data on why control chains matter more than raw autonomy. Every figure below is a researcher, vendor or publisher claim, not an independently audited saving.</p>
+
+<h2>1. MiniMax Code goes MIT-open: 57% fewer tokens, 55% cheaper than Claude Code</h2>
+<p>On December 9 MiniMax published the technical report for its agent harness MiniMax Code and open-sourced the core under MIT. Running the same underlying model across 230 tasks covering software engineering, terminal, browser/desktop and deep research, MiniMax Code scored 57.59% against Claude Code's 58.18% - a 0.59-point gap the company calls statistically insignificant - while using 57.1% fewer tokens and 55.1% less weighted cost. In one browser/desktop experiment, model requests fell from 132 to 26 and tokens from 15.9 million to 1.43 million. The savings come from compressing history, loading tool descriptions on demand and merging multi-step actions, not from a smarter model. MiniMax also suggests splitting parallelizable work: a flagship model (M4) decomposes and accepts, a lightweight Flash model executes. For tightly coupled tasks that share one state, let the flagship do it end to end.</p>
+<p class="meta">Source: <a href="https://news.qq.com/rain/a/20261209A059NC00">Tencent News - MiniMax Code open-sourced, December 9</a></p>
+
+<h2>2. Meta Muse Ember 1.1: about half the cost per task, free until December 15</h2>
+<p>Meta shipped Muse Ember 1.1 on December 8, an update to its smallest, most efficient model, positioned as a sub-agent that a larger planner (Muse Wonder) delegates volume work to. The Artificial Analysis Intelligence Index rose from 36 to 41 and Terminal-Bench 4.1-AA from 41.9 to 54.0, while measured cost per task fell from about $0.136 to $0.077. A more efficient architecture means a 256K-context generated token now costs roughly what a 48K-context token did in 1.0. New input and output prices drop 30% (to $0.07 and $0.35 per million tokens after the free window), cached input reads drop 50%, and the long-context premium is gone. It is available via Muse Code, the Meta Model API, and through Google Cloud, Cloudflare, Oracle, OpenCode, OpenRouter, Vercel and Box. Caveat: on FrontierCode 2.0.1 it still trails Claude Haiku 5.5 (29.7 vs 34.9).</p>
+<p class="meta">Source: <a href="https://aicoder.com/news/news-20261209-meta-muse-ember-1-1-half-cost-per-task-0-07-0-35-free-until-dec-15">AICoder - Meta Muse Ember 1.1, December 9</a></p>
+
+<h2>3. Delegation to cheap helpers cuts code-review cost up to 82%, no performance loss</h2>
+<p>A controlled study posted to arXiv on December 1 by Dalhousie University researchers compared the same frontier model alone versus the same model acting as an orchestrator that offloads subtasks to cheaper, read-only, ephemeral delegates from a three-model pool. Across SWE-Bench Pro issue resolution and c-CRAB code review, delegation cut median execution cost 13.0-13.6% for issue resolution and 44.8-82.6% for code review, with no statistically significant change in performance. The bulk of the saving came from shorter orchestrator trajectories - fewer repeated commands and less looping near the finish - rather than the delegates being faster per se. The authors argue against rigid hand-engineered workflows: a training-free, task-aware layer of cheap read-only delegates can be added to an existing frontier agent without retraining. Translation for practitioners: let the expensive model decide what is safe to hand off, and let small models do the reading.</p>
+<p class="meta">Source: <a href="https://agentry.news/research/study-agent-delegation-cuts-code-review-costs-up-to-82">Agentry News - agent delegation cost study, December 1</a></p>
+
+<h2>4. Goose: a free, self-hosted general agent with 85+ providers and in-process local models</h2>
+<p>Goose is an Apache-2.0 open-source general-purpose agent for coding, research, writing and automation, now part of the Agentic AI Foundation at the Linux Foundation. It ships a desktop app for macOS, Linux and Windows plus a CLI, connects to 85+ model providers (Anthropic, OpenAI, Gemini, OpenRouter, Amazon Bedrock and others), can load local models in-process without a separate Ollama server, and uses MCP to wire in files, APIs and services. It is free to self-host - you pay only your model provider, and local models mean you can pay nothing at all. At roughly 57,000 GitHub stars with a commit within a day, it is actively maintained. Trade-off: it is broader than a coding agent, so expect less coding-specific polish than OpenCode or Cline, and its oi-kit toolkit is still alpha. Good fit when you want one agent across several chores and the option to swap in a free local model for the boring steps.</p>
+<p class="meta">Source: <a href="https://pickopensource.site/project/goose">PickOpenSource - Goose, checked December 9</a></p>
+
+<h2>5. EY survey: only 6% have an "agentic control chain" - and they stop far more errors</h2>
+<p>EY's first Trust in Agentic AI survey, with Oxford Economics, covered 1,754 senior business and government leaders. Some 83% already use agents for low-risk internal work and 60% for customer-facing tasks; 41% let agents make or approve material business decisions, and 99% reported at least one agent incident needing intervention in the past year. But only 6% had a full "agentic control chain" - monitoring, detection and recovery on most or all agents. Among organisations whose agents did something wrong, those with the control chain blocked 77% of errors before they took effect, versus 62% without it; 65% can immediately pause an agent or revoke its access. The business case is governance, not bravado: cost savings and reinvestment in growth were more common among the controlled organisations. If you are scaling agents, build the pause button and the detection layer before you grant spending or signing rights.</p>
+<p class="meta">Source: <a href="https://news.qq.com/rain/a/20261204A08Y8000">Tencent News - EY Trust in Agentic AI survey, December 4</a></p>
+
+<div class="tip">
+<strong>Automation tip of the day - price the finished job, then gate it.</strong>
+Start from cost per completed task, not cost per million tokens. Four moves, in order: (1) route the high-volume, repeatable steps to a cheap or free executor - an efficiency model like Muse Ember 1.1, a Flash-tier model, or a local model in Goose; keep the flagship for planning and acceptance. (2) Compress what the model reads: on-demand tool descriptions and trimmed history cut both tokens and round trips, as MiniMax Code showed. (3) Add one layer of cheap, read-only delegates for reading and first drafts, and let the orchestrator decide what is safe to hand off. (4) Before you grant spend or write access, install the control chain - a per-run dollar cap, a kill switch, and a human approval gate - because the cheapest saving is the error you stop before it lands. Benchmark your own task mix; a vendor's leaderboard is not your invoice.
+</div>
+<div class="sponsor">
+<strong style="color:#fff;font-size:18px;">Supported by</strong><br><br>
+<p>Cut your AI bills with hands-off automations and ready-made digital products:</p>
+<ul>
+<li><a href="https://ai-gumroad-products.vercel.app/">AI automation toolkits &amp; prompts on Gumroad</a></li>
+<li><a href="https://ko-fi.com/aidaily">Buy me a coffee on Ko-fi</a></li>
+<li><a href="https://buymeacoffee.com/felovery">Support on Buy Me a Coffee</a></li>
+</ul>
+<p class="meta">AI Nexus Daily is independent. Sponsor links help keep the newsletter free.</p>
+</div>
+<p class="footer">Some links are affiliate links; they cost you nothing and help keep this newsletter free.</p></div>
+<div class="nl-promo" style="margin:28px 0;padding:18px 20px;border:1px solid #2a2a40;border-radius:12px;background:#0f1020;color:#e5e7eb;font-family:system-ui,Arial">
+  <div style="font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#a78bfa;margin-bottom:6px">Sponsor &middot; AI Automation Daily</div>
+  <p style="margin:0 0 10px;line-height:1.6"><strong>Need this built for you?</strong> We design done-for-you AI automation &mdash; WhatsApp outreach, faceless video pipelines, content &amp; SEO engines, custom agents &mdash; that runs 24/7 at $0. <a href="mailto:felovery@gmail.com?subject=AI%20Automation%20project" style="color:#34d399">Email us &rarr;</a></p>
+  <p style="margin:0;font-size:14px"><a href="https://ai-gumroad-products.vercel.app/" target="_blank" rel="noopener" style="color:#fbbf24">&#128722; Free AI Kits</a> &nbsp;&middot;&nbsp; <a href="https://ko-fi.com/aidaily" target="_blank" rel="noopener" style="color:#fff">&#9749; Support on Ko-fi</a> &nbsp;&middot;&nbsp; <a href="https://buymeacoffee.com/felovery" target="_blank" rel="noopener" style="color:#ffd700">&#9749; Buy Me a Coffee</a></p>
+</div>
+<p style="font-size:12px;color:#9aa0aa;margin-top:8px">Some links are affiliate links; they cost you nothing and help keep this newsletter free.</p>
+</body></html>
