@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Automation Daily &mdash; December 12, 2026: Price the Task, Compress the Loop, Audit the Handoff</title>
+<style>
+body{margin:0;background:#0b0c16;color:#e6e7ee;font-family:system-ui,-apple-system,Segoe UI,Arial,sans-serif;line-height:1.65}
+.wrap{max-width:760px;margin:0 auto;padding:32px 22px 60px}
+h1{font-size:30px;line-height:1.25;color:#fff;margin:0 0 6px}
+h2{font-size:20px;color:#a78bfa;margin:34px 0 8px;border-bottom:1px solid #2a2a40;padding-bottom:6px}
+p{margin:0 0 14px}
+a{color:#34d399;text-decoration:none}
+a:hover{text-decoration:underline}
+.meta{font-size:13px;color:#9aa0aa}
+.tip{margin:30px 0;padding:20px 22px;border:1px solid #3b3a5a;border-radius:12px;background:#151628}
+.tip strong{color:#fbbf24;font-size:17px}
+.sponsor{margin:34px 0;padding:22px;border:1px solid #2a2a40;border-radius:12px;background:#101124}
+.sponsor p{margin:6px 0}
+.sponsor ul{margin:10px 0 0;padding-left:20px}
+.sponsor li{margin:5px 0}
+.footer{font-size:12px;color:#9aa0aa;border-top:1px solid #2a2a40;padding-top:14px;margin-top:26px}
+</style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9959815194191047" crossorigin="anonymous"></script>
+</head>
+<body>
+<div class="wrap">
+<h1>Price the Task, Compress the Loop, Audit the Handoff</h1>
+<p class="meta">AI Automation Daily &middot; Saturday, December 12, 2026 &middot; practical AI tools that save time and money</p>
+<p>Today's theme: the benchmark sheet finally prints a dollar figure, and the cheapest savings are no longer a model swap. Five developments worth acting on &mdash; each with a concrete way to cut a bill or reclaim hours this week.</p>
+
+<h2>1. GPT-6.3 Astra puts cost per task on the scoreboard</h2>
+<p>OpenAI shipped <strong>GPT-6.3 Astra</strong> on December 11 (December 12 in Beijing time). API list pricing is unchanged at $8 input, $0.40 cached input and $40 output per million tokens, but standard and fast modes are 25% quicker, and Plus, Pro and Business Astra allowances tripled. It is the first Astra to encode audio and video frames directly, and a new Persistent mode in Codex and the Responses API keeps a single request running for up to 24 hours against a time budget instead of a fixed effort knob.</p>
+<p>The useful part for anyone paying the invoice: OpenAI's comparison table now carries an estimated cost per completed task. On Terminal-Bench 4.1 Astra scored 67.3% at $4.40 per task, against Claude Fable 5.2 at 65.8% and $49.98, and Gemini 4 Neon at 61.2% and $5.82. On the AA Intelligence Index it is $6.13 versus $26.54 for Fable 5.2. The gap is not universal &mdash; on Vals Code Migration Astra costs $46.77 while Neon costs $18.09 &mdash; so price your own task mix, not the headline.</p>
+<p class="meta">Source: <a href="https://tech.ifeng.com/c/8yn78qpRQwh">IT Home / Fenghuang Tech &mdash; GPT-6.3 Astra benchmark cost table, December 12</a></p>
+
+<h2>2. Microsoft MAI Code 2.1: frontier-tied score, roughly one tenth the bill</h2>
+<p>On December 10 Microsoft revealed <strong>MAI Code 2.1</strong>, scoring 53 on the Artificial Analysis Coding Agent Index &mdash; exactly level with GPT-6.2 Astra inside Codex &mdash; at about one tenth of the per-task cost. Microsoft AI head Mustafa Suleyman confirmed it will reach developers through GitHub Copilot and Microsoft Foundry. The score averages three equally weighted tests: FrontierCode-AA 2.0, Terminal-Bench 4.1 and SWE-Atlas-QnA-AA. Microsoft has not published a full model card, so treat the numbers as a benchmark claim rather than a service-level promise.</p>
+<p>Practical use: this is a strong candidate for the mechanical layer of a pipeline &mdash; small edits, test repair, boilerplate &mdash; while a frontier model plans and accepts the result. A tenth-of-the-price executor compounds across hundreds of runs a month even when its score merely ties.</p>
+<p class="meta">Source: <a href="https://www.onlinedown.net/article/10050500.htm">OnlineDown &mdash; MAI Code 2.1 matches GPT-6.2 at a fraction of the cost, December 10</a></p>
+
+<h2>3. headagent automates the handoff you currently do by clipboard</h2>
+<p>Released on December 11 by Furkan Yesildag, <strong>headagent</strong> is an MIT-licensed, zero-dependency, local-only tool that removes the manual copy-paste between Claude Code and Codex. It keeps one canonical set of rules in a <code>.headagent/</code> directory, renders them to each agent's expected format with <code>headagent sync</code>, and fails CI with <code>headagent check</code> when the rendered files drift.</p>
+<p>Instead of asking an agent to write change notes that vanish when a session compacts, it builds handoffs from the real transcripts &mdash; Claude Code JSONL, Codex rollouts and Antigravity artifacts &mdash; with secrets redacted; PreCompact and SessionEnd hooks can trigger this automatically. <code>headagent relay</code> runs a write-then-review loop where the reviewer is read-only and must emit an explicit VERDICT. In a reported test, a cross-vendor auditor caught unrun tests and a <code>wordCount(null)</code> bug that same-vendor self-review had signed off. Try <code>npx headagent team --demo</code> first: it uses no API tokens.</p>
+<p class="meta">Source: <a href="https://clawdbytes.com/article/2026-12-12-claude-code-writes-codex-reviews-i-stopped-copy-pasting-between-them.html">ClawdBytes &mdash; headagent automates Claude-Codex cross review, December 12</a></p>
+
+<h2>4. rtk shrinks what your agent reads, before you shrink the model</h2>
+<p><strong>rtk</strong> is an Apache-2.0 Rust CLI proxy from rtk-ai that compresses command output &mdash; test runs, diffs, logs and builds &mdash; before an agent reads it. The project claims 60&ndash;90% fewer tokens on common development commands across 100+ commands, with under 25 ms overhead and a single binary with no dependencies. It has roughly 89,000 GitHub stars and was pushed again this week. Wire it in with <code>rtk init -g</code>, then use <code>rtk gain</code> to see what you actually saved.</p>
+<p>Why it matters: input volume is the multiplier in every agent bill. Cutting the bytes the model has to read reduces cost on every call and every retry, without changing output quality. The saving figure is the maintainer's own measurement, so benchmark your own commands &mdash; and check that compression does not break your prompt-cache prefix.</p>
+<p class="meta">Source: <a href="https://github.com/rtk-ai/rtk">GitHub &mdash; rtk-ai/rtk, Apache-2.0 CLI token proxy</a></p>
+
+<h2>5. TrackingTime ships five free agents for the admin nobody wants</h2>
+<p>On December 11 TrackingTime published five free, MIT-licensed agents &mdash; Timesheet Assistant, HR Manager, Payroll Assistant, Account Manager and Project Manager &mdash; that work on live data for more than 15,000 teams from inside Claude, ChatGPT, Gemini, Perplexity, Copilot, Codex or Cursor. They connect through the TrackingTime MCP server at <code>mcp.trackingtime.co</code>; developers can add the whole set with <code>npx skills add trackingtime/agent-skills</code>.</p>
+<p>The guardrails are worth copying into your own automations: agents see only what people logged, with no screenshots or keystroke monitoring; role checks decide whether an assistant sees a team, payroll or margin data; and anything that changes the account &mdash; sending an invoice, approving leave, locking a payroll period &mdash; needs explicit confirmation in the conversation. That is the pattern for letting an agent chase missing hours and retainer burn without giving it the keys to the whole system.</p>
+<p class="meta">Source: <a href="https://pressreleasefeed.org/releases/trackingtime-launches-open-source-ai-agents-for-agencies-and-remote-teams-c691f694">Press Release Feed &mdash; TrackingTime open-source AI agents, December 11</a></p>
+
+<h2>Automation tip of the day - price the finished loop, then compress and gate it.</h2>
+<p>Start with a baseline: cost per completed task on your own workload, not a vendor average. Then work down the bill in order. (1) Compress the input &mdash; a proxy like rtk or a trimmed skill shrinks every call and every retry. (2) Route by difficulty: a low-cost executive such as MAI Code 2.1 for mechanical steps, a flagship only for planning and acceptance. (3) Reuse seats you already pay for &mdash; free harnesses over an existing subscription beat a second licence. (4) Gate the loop: read-only reviewers, explicit confirmation before anything spends or writes externally, and a hard per-run dollar cap. (5) Measure again and keep the change only if cost per accepted result fell.</p>
+
+<div class="sponsor">
+<strong style="color:#fff;font-size:18px;">Supported by</strong><br><br>
+<p>Cut your AI bills with hands-off automations and ready-made digital products:</p>
+<ul>
+<li><a href="https://ai-gumroad-products.vercel.app/">AI automation toolkits &amp; prompts on Gumroad</a></li>
+<li><a href="https://ko-fi.com/aidaily">Buy me a coffee on Ko-fi</a></li>
+<li><a href="https://buymeacoffee.com/felovery">Support on Buy Me a Coffee</a></li>
+</ul>
+<p class="meta">AI Nexus Daily is independent. Sponsor links help keep the newsletter free.</p>
+</div>
+<p class="footer">Some links are affiliate links; they cost you nothing and help keep this newsletter free.</p></div>
+<div class="nl-promo" style="margin:28px 0;padding:18px 20px;border:1px solid #2a2a40;border-radius:12px;background:#0f1020;color:#e5e7eb;font-family:system-ui,Arial">
+  <div style="font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#a78bfa;margin-bottom:6px">Sponsor &middot; AI Automation Daily</div>
+  <p style="margin:0 0 10px;line-height:1.6"><strong>Need this built for you?</strong> We design done-for-you AI automation &mdash; WhatsApp outreach, faceless video pipelines, content &amp; SEO engines, custom agents &mdash; that runs 24/7 at $0. <a href="mailto:felovery@gmail.com?subject=AI%20Automation%20project" style="color:#34d399">Email us &rarr;</a></p>
+  <p style="margin:0;font-size:14px"><a href="https://ai-gumroad-products.vercel.app/" target="_blank" rel="noopener" style="color:#fbbf24">&#128722; Free AI Kits</a> &nbsp;&middot;&nbsp; <a href="https://ko-fi.com/aidaily" target="_blank" rel="noopener" style="color:#fff">&#9749; Support on Ko-fi</a> &nbsp;&middot;&nbsp; <a href="https://buymeacoffee.com/felovery" target="_blank" rel="noopener" style="color:#ffd700">&#9749; Buy Me a Coffee</a></p>
+</div>
+<p style="font-size:12px;color:#9aa0aa;margin-top:8px">Some links are affiliate links; they cost you nothing and help keep this newsletter free.</p>
+</body></html>
