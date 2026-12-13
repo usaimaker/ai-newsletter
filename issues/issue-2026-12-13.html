@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Automation Daily &mdash; December 13, 2026: Route the Grunt Work, Keep the Context Clean</title>
+<style>
+body{margin:0;background:#0b0c16;color:#e6e7ee;font-family:system-ui,-apple-system,Segoe UI,Arial,sans-serif;line-height:1.65}
+.wrap{max-width:760px;margin:0 auto;padding:32px 22px 60px}
+h1{font-size:30px;line-height:1.25;color:#fff;margin:0 0 6px}
+h2{font-size:20px;color:#a78bfa;margin:34px 0 8px;border-bottom:1px solid #2a2a40;padding-bottom:6px}
+p{margin:0 0 14px}
+a{color:#34d399;text-decoration:none}
+a:hover{text-decoration:underline}
+.meta{font-size:13px;color:#9aa0aa}
+.tip{margin:30px 0;padding:20px 22px;border:1px solid #3b3a5a;border-radius:12px;background:#151628}
+.tip strong{color:#fbbf24;font-size:17px}
+.sponsor{margin:34px 0;padding:22px;border:1px solid #2a2a40;border-radius:12px;background:#101124}
+.sponsor p{margin:6px 0}
+.sponsor ul{margin:10px 0 0;padding-left:20px}
+.sponsor li{margin:5px 0}
+.footer{font-size:12px;color:#9aa0aa;border-top:1px solid #2a2a40;padding-top:14px;margin-top:26px}
+</style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9959815194191047" crossorigin="anonymous"></script>
+</head>
+<body>
+<div class="wrap">
+<h1>Route the Grunt Work, Keep the Context Clean</h1>
+<p class="meta">AI Automation Daily &middot; Sunday, December 13, 2026 &middot; practical AI tools that save time and money</p>
+<p>Today's theme: the savings are not in swapping your flagship model &mdash; they are in deciding which model touches which step. Five developments with a concrete way to cut a bill or reclaim hours this week.</p>
+
+<h2>1. MiniMax M Plan adds DeepSeek V4.1 Flash &mdash; one subscription, two price tiers</h2>
+<p>Announced December 13: MiniMax M Plan subscriptions now cover the self-hosted DeepSeek V4.1 Flash model, usable inside MiniMax Code and any agent harness. API pricing mirrors DeepSeek's own off-peak/peak schedule: cached input about &yen;0.02/&yen;0.04 per million tokens, uncached input &yen;1/&yen;2, output &yen;4/&yen;8. A single subscription key works through Anthropic- and OpenAI-compatible endpoints, so Claude Code, Codex and Cursor can all draw from the same allowance without separate API keys.</p>
+<p><strong>Why it saves money:</strong> run M4 once as coordinator for planning and review, then hand high-frequency retrieval, coding and testing to Flash as the worker. You pay flagship rates for judgment only, and routine loops run at a fraction of the price. If your harness has a per-model selector, this is a ten-minute change with no rewrite.</p>
+
+<h2>2. Cloudflare Clef 2 &mdash; sub-cent decisions, open weights, free output</h2>
+<p>Released December 13 on Workers AI as <code>@cf/cloudflare/clef-2</code>: a 57B open-weight decision model under Apache 2.0. It does not generate prose &mdash; it returns typed answers and probabilities. Context is 65,536 tokens, up to 32 images per request (four in v1), input priced at $0.24 per million tokens with output free. Cloudflare reports it tops nine of twelve decision benchmarks and can be self-hosted via Transformers, vLLM or Docker Model Runner.</p>
+<p><strong>Why it saves money:</strong> classification, routing and yes/no gates should not be billed at chat-model rates. A decision model with free output is cheap enough to call on every tool step, and open weights mean you can move it in-house if volume grows.</p>
+
+<h2>3. Databricks Instructed-Retriever-2 &mdash; a cheap search specialist for agents</h2>
+<p>Published December 11: a single fine-tuned search model that writes targeted queries and reranks results, returning only top-ranked evidence to the main agent. Databricks reports frontier-level quality at up to 2x the speed and a fraction of the cost &mdash; with its Wide &amp; Deep setup it beats GPT-6 Luna, Claude Sonnet 5 and Haiku 5.5 on retrieval while staying roughly half their latency. One model covers tables, dashboards, contracts, Slack threads and scanned receipts.</p>
+<p><strong>Why it saves money:</strong> putting a frontier model on the search critical path burns tokens on raw results that never inform the answer. Offloading search to a dedicated small model keeps the main agent's context clean and makes each query dramatically cheaper. The general lesson applies even if you are not on Databricks: separate "find" from "reason."</p>
+
+<h2>4. Ponytail 5 &mdash; fewer tokens, more tests</h2>
+<p>A December 13 trending open-source skill (DietrichGebert/ponytail) that pushes agents toward the smallest correct implementation. Reported results across 39 tasks: 53% less code, 41% less development time, 26% lower cost and 45% fewer tokens. Risky logic shipped with tests rose to 98% from 68% without the skill; blind comparisons in Claude Code favored it 110 to 67 over the prior version.</p>
+<p><strong>Why it saves money:</strong> most agent waste is generated output that gets rewritten. A skill that constrains verbosity and mandates tests reduces both the token bill and the rework bill, and the effect compounds across a long pipeline of small jobs.</p>
+
+<h2>5. A free execution tier that is finally usable</h2>
+<p>Two quiet releases make a zero-model-bill tier practical. Meta's Muse Ember 1.1 (December 8) is a free 1M-context execution model for high-volume coding and document subtasks &mdash; web, Max and API access carry no token cost. Pi 1.10.0 (December 13, MIT) is a local terminal harness with four default tools &mdash; read, edit, write and bash &mdash; that runs against local or hosted models and lets you control file and command access.</p>
+<p><strong>Why it saves money:</strong> pair a free harness with a free execution model for mechanical edits, formatting and bulk transforms, and reserve paid models for planning and final review. Even if you keep a paid stack, measuring how many steps can run on the free tier sets a real floor on your cost per task.</p>
+
+<h2>Automation tip of the day</h2>
+<div class="tip">
+<strong>Price the step, not the run.</strong> Split every loop into four roles and assign the cheapest model that can do the job:
+<ol>
+<li><em>Route</em> decisions and classifications to a dedicated decision model with free output (Clef 2) &mdash; never a chat flagship.</li>
+<li><em>Find</em> with a small search specialist that returns ranked evidence only, so raw data never bloats the main context.</li>
+<li><em>Execute</em> mechanical steps on a free or off-peak model inside a zero-cost harness; keep the flagship for the one planning pass and the final review.</li>
+<li><em>Constrain</em> output with a minimal-code skill and an approval gate before anything spends or writes externally, then compare cost per accepted result against last week.</li>
+</ol>
+<p style="margin:6px 0 0">If a step cannot be priced separately, it cannot be optimized. Add a per-step meter before you add another agent.</p>
+</div>
+
+<div class="sponsor">
+<strong style="color:#fff;font-size:18px;">Supported by</strong><br><br>
+<p>Cut your AI bills with hands-off automations and ready-made digital products:</p>
+<ul>
+<li><a href="https://ai-gumroad-products.vercel.app/">AI automation toolkits &amp; prompts on Gumroad</a></li>
+<li><a href="https://ko-fi.com/aidaily">Buy me a coffee on Ko-fi</a></li>
+<li><a href="https://buymeacoffee.com/felovery">Support on Buy Me a Coffee</a></li>
+</ul>
+<p class="meta">AI Nexus Daily is independent. Sponsor links help keep the newsletter free.</p>
+</div>
+<p class="footer">Some links are affiliate links; they cost you nothing and help keep this newsletter free.</p></div>
+<div class="nl-promo" style="margin:28px 0;padding:18px 20px;border:1px solid #2a2a40;border-radius:12px;background:#0f1020;color:#e5e7eb;font-family:system-ui,Arial">
+  <div style="font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#a78bfa;margin-bottom:6px">Sponsor &middot; AI Automation Daily</div>
+  <p style="margin:0 0 10px;line-height:1.6"><strong>Need this built for you?</strong> We design done-for-you AI automation &mdash; WhatsApp outreach, faceless video pipelines, content &amp; SEO engines, custom agents &mdash; that runs 24/7 at $0. <a href="mailto:felovery@gmail.com?subject=AI%20Automation%20project" style="color:#34d399">Email us &rarr;</a></p>
+  <p style="margin:0;font-size:14px"><a href="https://ai-gumroad-products.vercel.app/" target="_blank" rel="noopener" style="color:#fbbf24">&#128722; Free AI Kits</a> &nbsp;&middot;&nbsp; <a href="https://ko-fi.com/aidaily" target="_blank" rel="noopener" style="color:#fff">&#9749; Support on Ko-fi</a> &nbsp;&middot;&nbsp; <a href="https://buymeacoffee.com/felovery" target="_blank" rel="noopener" style="color:#ffd700">&#9749; Buy Me a Coffee</a></p>
+</div>
+<p style="font-size:12px;color:#9aa0aa;margin-top:8px">Some links are affiliate links; they cost you nothing and help keep this newsletter free.</p>
+</body></html>
