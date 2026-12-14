@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Automation Daily - December 14, 2026</title>
+<style>
+body{background:#0b0c14;color:#e7e9ee;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;line-height:1.65;margin:0;padding:24px}
+.wrap{max-width:760px;margin:0 auto}
+h1{font-size:30px;color:#fff;margin:0 0 6px}
+h2{font-size:20px;color:#a78bfa;margin:34px 0 8px;border-bottom:1px solid #2a2a40;padding-bottom:6px}
+p{margin:0 0 14px}
+a{color:#34d399;text-decoration:none}
+a:hover{text-decoration:underline}
+.meta{font-size:13px;color:#9aa0aa}
+.tip{margin:30px 0;padding:20px 22px;border:1px solid #3b3a5a;border-radius:12px;background:#151628}
+.tip strong{color:#fbbf24;font-size:17px}
+.sponsor{margin:34px 0;padding:22px;border:1px solid #2a2a40;border-radius:12px;background:#101124}
+.sponsor p{margin:6px 0}
+.sponsor ul{margin:10px 0 0;padding-left:20px}
+.sponsor li{margin:5px 0}
+.footer{font-size:12px;color:#9aa0aa;border-top:1px solid #2a2a40;padding-top:14px;margin-top:26px}
+</style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9959815194191047" crossorigin="anonymous"></script>
+</head>
+<body>
+<div class="wrap">
+<h1>Cap the Run, Not Just the Model</h1>
+<p class="meta">AI Automation Daily &middot; Monday, December 14, 2026 &middot; practical AI tools that save time and money</p>
+<p>Today's theme: most savings now come from controlling the loop around the model &mdash; a hard budget, a slimmer harness, a cheaper route, or less junk in the context window. Five developments with a concrete way to cut a bill or reclaim hours this week.</p>
+
+<h2>1. OpenHands 1.54 adds a dollar budget per conversation</h2>
+<p>Shipped December 12: the open-source coding agent added a Conversation limits page in Settings where you set a default budget per conversation, in US dollars, copied into every new session. Before this, app-started conversations sent no cost budget at all &mdash; only a step cap. In the team's own test, a $0.20 budget halted a run at roughly $0.21, while the same task with no budget ran on to $0.81.</p>
+<p><strong>Why it saves money:</strong> this is the cheapest "cap it before it runs" control available today. Set a small default budget, and paste this before long jobs: "Estimate the steps and likely cost; if it looks over budget, stop and tell me what to cut." Related: claude-mem 17.3.8 (also Dec 12) fixed a critical Codex launch hijack flaw affecting 17.3.7 and earlier &mdash; update before opening untrusted repos.</p>
+
+<h2>2. MiniMax open-sources its coding harness &mdash; and the per-task cost report</h2>
+<p>December 12: MiniMax Code (TypeScript, MIT, ~3,400 stars) released its full agentic coding harness &mdash; terminal app, headless CI mode, TypeScript and Python SDKs, editor protocol server, and a SQLite-backed coordinator. The more useful artifact is the technical report: the same model checkpoint run across eight mainstream harnesses on 230 tasks scored within a hair of each other, while per-task token cost varied nearly threefold.</p>
+<p><strong>Why it saves money:</strong> the model is an input; the wrapper decides the invoice. Two plug-in tools from the same roundup: Weave Router (Go, Apache-2.0) picks a model per request via a small hidden-Markov policy in under 50ms, claiming 40-70% off from an endpoint change alone (vendor self-report); PraisonAI (Python, MIT) runs fully offline on Ollama, vLLM or LM Studio for teams barred from the cloud. Caveat: MiniMax Code is early (v0.8.5) and works best with its own models.</p>
+
+<h2>3. Ponytail 5.4 and Context Mode: write less, read less</h2>
+<p>December 13: two trending projects attack opposite halves of the bill. Ponytail (MIT, ~211k stars) is a skill that makes a coding agent behave like the laziest senior engineer. Its self-benchmark on 39 tasks with Opus 5.5 claims 53% less code, 41% less time, 26% lower cost and 45% fewer tokens &mdash; and better discipline, with 98% of risky logic shipped with a test versus 68% without. It installs into 20 agents.</p>
+<p><strong>Why it saves money:</strong> Context Mode (source-available, ~38k stars, no telemetry) runs file/command/web output in a local sandbox and feeds the agent only the slice it asked for. Its own numbers: a debug session drops from 281,261 bytes of raw output to 3,266 bytes in context (about 70,000 tokens to 817). Both figures are author-reported, single-model, single-harness &mdash; treat as direction, not guarantee.</p>
+
+<h2>4. December 14 price snapshot: big cuts, but price the session</h2>
+<p>The latest daily price snapshot logged 27 moves &mdash; 18 cuts, 9 increases. Notable drops per million tokens: NVIDIA Nemotron 3.5 Lightning input $0.05 to $0.02 (-60%) and output $0.16 to $0.09; Meta Muse Glimmer 30B input $0.30 to $0.13; Z.ai GLM 5.2 output $5.80 to $2.42; Qwen3 VL 235B output $1.90 to $0.88. Meanwhile DeepSeek V4.1 Flash output jumped $0.20 to $0.42 and GLM 4.7 input rose $0.40 to $0.60 &mdash; the same week that DeepSeek Flash briefly dipped, then rebounded.</p>
+<p><strong>Why it saves money:</strong> single-call sticker prices mislead. In multi-turn tool loops, uncached conversation history grows each round and input tokens climb quadratically; scheduled polls burn budget even with no events. Money spent on prompt caching and cutting pointless polls usually beats chasing the lowest listed rate. Prices moved several times in three days &mdash; recheck the current rate before switching.</p>
+
+<h2>5. ESTsoft ships ALagent: a free Windows agent that brings your own key</h2>
+<p>December 14: ESTsoft released a free Windows beta of ALagent, an installable desktop agent that plans and runs tasks across your PC and web &mdash; document writing, file tidying, browser search and price comparison, screen understanding, and scheduled jobs like a daily 9am news summary. It supports HWP, Word, Excel and PowerPoint. There is no subscription: you sign in with an AI account or API key you already have, so model usage follows that provider's terms.</p>
+<p><strong>Why it saves time:</strong> security is the pitch &mdash; it masks or blocks resident numbers, card and bank details, passwords and API keys before anything is sent, with image-text checking too. Limits: Windows only, Korean UI, scheduled tasks need the PC on and the app running, and the beta blocks banking sites and never completes purchases. Good low-risk first jobs: tidy a folder, compare documents, set a daily digest.</p>
+
+<div class="tip">
+<strong>Automation tip of the day: price the finished loop, then gate it.</strong>
+<p style="margin:10px 0 0">Four moves, in order: (1) set a hard dollar cap per run &mdash; OpenHands' per-conversation budget turns an $0.81 surprise into a $0.21 stop; (2) shrink what the model reads and writes &mdash; a lazy-code skill plus a context sandbox cut tokens 45-98%; (3) route routine steps to a cheap executor and reuse seats/keys you already pay for; (4) verify the current price and recheck caching, since list rates swung both ways this week. Add a human approval gate before any spend or external send, and measure cost per completed task &mdash; not tokens per call. Vendor benchmarks are direction, not proof.</p>
+</div>
+
+<div class="sponsor">
+<strong style="color:#fff;font-size:18px;">Supported by</strong><br><br>
+<p>Cut your AI bills with hands-off automations and ready-made digital products:</p>
+<ul>
+<li><a href="https://ai-gumroad-products.vercel.app/">AI automation toolkits &amp; prompts on Gumroad</a></li>
+<li><a href="https://ko-fi.com/aidaily">Buy me a coffee on Ko-fi</a></li>
+<li><a href="https://buymeacoffee.com/felovery">Support on Buy Me a Coffee</a></li>
+</ul>
+<p class="meta">AI Nexus Daily is independent. Sponsor links help keep the newsletter free.</p>
+</div>
+
+<p><strong>Done-for-you AI automation.</strong> We design done-for-you AI automation &mdash; WhatsApp outreach, faceless video pipelines, content &amp; SEO engines, custom agents &mdash; that runs 24/7 at $0. <a href="mailto:felovery@gmail.com?subject=AI%20Automation%20project" style="color:#34d399">Email us &rarr;</a></p>
+  <p style="margin:0;font-size:14px"><a href="https://ai-gumroad-products.vercel.app/" target="_blank" rel="noopener" style="color:#fbbf24">&#128722; Free AI Kits</a> &nbsp;&middot;&nbsp; <a href="https://ko-fi.com/aidaily" target="_blank" rel="noopener" style="color:#fff">&#9749; Support on Ko-fi</a> &nbsp;&middot;&nbsp; <a href="https://buymeacoffee.com/felovery" target="_blank" rel="noopener" style="color:#ffd700">&#9749; Buy Me a Coffee</a></p>
+</div>
+<p style="font-size:12px;color:#9aa0aa;margin-top:8px">Some links are affiliate links; they cost you nothing and help keep this newsletter free.</p>
+</body></html>
