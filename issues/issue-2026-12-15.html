@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Automation Daily - December 15, 2026</title>
+<style>
+body{background:#0b0c14;color:#e7e9ee;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;line-height:1.65;margin:0;padding:24px}
+.wrap{max-width:760px;margin:0 auto}
+h1{font-size:30px;color:#fff;margin:0 0 6px}
+h2{font-size:20px;color:#a78bfa;margin:34px 0 8px;border-bottom:1px solid #2a2a40;padding-bottom:6px}
+p{margin:0 0 14px}
+a{color:#34d399;text-decoration:none}
+a:hover{text-decoration:underline}
+.meta{font-size:13px;color:#9aa0aa}
+.tip{margin:30px 0;padding:20px 22px;border:1px solid #3b3a5a;border-radius:12px;background:#151628}
+.tip strong{color:#fbbf24;font-size:17px}
+.sponsor{margin:34px 0;padding:22px;border:1px solid #2a2a40;border-radius:12px;background:#101124}
+.sponsor p{margin:6px 0}
+.sponsor ul{margin:10px 0 0;padding-left:20px}
+.sponsor li{margin:5px 0}
+.footer{font-size:12px;color:#9aa0aa;border-top:1px solid #2a2a40;padding-top:14px;margin-top:26px}
+</style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9959815194191047" crossorigin="anonymous"></script>
+</head>
+<body>
+<div class="wrap">
+<h1>Price the Loop, Not the Token</h1>
+<p class="meta">AI Automation Daily &middot; Tuesday, December 15, 2026 &middot; practical AI tools that save time and money</p>
+<p>Today's theme: the biggest savings no longer come from picking a cheaper model &mdash; they come from routing each step, shrinking what the model reads, and timing the work. Five fresh developments with a concrete way to cut a bill or protect a long run this week.</p>
+
+<h2>1. Sakana Code + Fugu Max v2: an open harness with mid-response failover</h2>
+<p>Released December 15: Sakana AI open-sourced the core engine and CLI of its coding agent (Apache 2.0) and shipped Fugu Max v2, an orchestration model that sends each piece of work to the most suitable model among open, closed and custom options. Its practical trick is mid-response re-routing &mdash; if a provider goes down, the request moves to another model instead of losing the run. List price is $1.00 input, $4.50 output and $0.10 cached input per million tokens, with $10 free credit through January 31, 2027. Sakana reports a 75.4% average resolve rate at $0.57 per task; those numbers are vendor-run, so verify on your own workload.</p>
+<p><strong>Why it saves money:</strong> a router that survives an outage protects expensive long jobs, and an open harness whose system prompt you can read and rewrite means you can strip scaffolding instead of paying for it. Treat the headline benchmarks as direction, not proof.</p>
+
+<h2>2. DeepSeek V4.1 Flash 1214: computer use added, price unchanged</h2>
+<p>Shipped December 14 as a silent swap behind the existing <code>deepseek-flash</code> endpoint &mdash; no migration needed. The MIT-licensed model (1M context) now supports computer use and parallel tool calls. Off-peak rates stay at $0.15 input, $0.60 output and $0.003 cache-read per million; peak hours double every rate. Vendor numbers show Terminal-Bench 4.1 jumping from 39.2 to 61.1 and OSWorld V2.1 from 74.9 to 83.3, though coding tests ran inside a Claude Code harness and have not been independently reproduced.</p>
+<p><strong>Why it saves money:</strong> the same heavy day of agent work is about $2.10 off-peak versus $4.20 at peak. Schedule batch jobs outside peak windows and lean on cache hits; keep the default consent prompts and test computer use on a spare account, never pointed at mail or password managers.</p>
+
+<h2>3. GitHub Copilot Fusion GA: the cache is the real routing cost</h2>
+<p>Now generally available on all Copilot plans, Fusion is a per-turn router, not a model. It topped Artificial Analysis's Coding Agent Index v2.1 at 60 points, with $4.13 per task versus $12.61 for Claude Code on Opus 5.5 &mdash; 67% less, about half the tokens and less than half the time. The useful detail is the caching design: one root model owns the conversation while judges and critics only return feedback, holding a 95% cache-hit rate. Switching a long session to another model re-bills its whole history.</p>
+<p><strong>Why it saves money:</strong> if you build a multi-model agent, price the cache in your routing rule. Always sending turns to the cheapest model can cost more than staying with one strong model when cache hits collapse from nine in ten to one in ten.</p>
+
+<h2>4. context-mode: keep tool output out of the context window, for free</h2>
+<p>A free local plugin from mksglu that keeps tool output out of a coding agent's context window, using a sandbox and SQLite FTS5 search; the project claims up to 99% fewer bytes in context. It works with Claude Code, Codex, OpenCode, Gemini CLI, Copilot CLI and several more agents, runs with zero telemetry, and was trending again this week with roughly 40,000 GitHub stars. The plugin is free; a separate hosted gateway is optional and not required.</p>
+<p><strong>Why it saves money:</strong> input tokens are what you pay on every turn. Moving bulky logs and file dumps into local searchable storage instead of the conversation shrinks each request. Start with read-only permissions and measure your own token drop before trusting the 99% claim.</p>
+
+<h2>5. Muse Ember 1.1: last free day for Meta's workhorse</h2>
+<p>December 15 is the final day of free access on Meta's API for Muse Ember 1.1. From December 16 it costs $0.07 input and $0.35 output per million tokens, with a flat rate at any context length and a 1M-token window. Artificial Analysis scores it 41 on its Intelligence Index (up from 36) at about $0.08 per task, making it a strong candidate for the repetitive classification, extraction and routing steps inside an agent. One caveat: its hallucination rate rose to 24.2% on unknown facts, so pair it with search or file reading rather than memory.</p>
+<p><strong>Why it saves money:</strong> free is the best price for running your own evals. Use today to test it on your highest-volume sub-task, then decide whether the sub-cent rate beats your current executor before the meter starts.</p>
+
+<div class="tip">
+<strong>Automation tip of the day</strong>
+<p>Price the finished loop, not the token. Route routine steps to a cheap or free executor, keep one root model so the cache survives, strip bulky tool output from the context window, and schedule batch work off-peak. Add a human approval gate before any computer-use action or spend, then measure cost per completed task &mdash; not tokens per call. Vendor benchmarks are direction, not proof; recheck prices and cache rates before you switch.</p>
+</div>
+
+<div class="sponsor">
+<strong style="color:#fff;font-size:18px;">Supported by</strong><br><br>
+<p>Cut your AI bills with hands-off automations and ready-made digital products:</p>
+<ul>
+<li><a href="https://ai-gumroad-products.vercel.app/">AI automation toolkits &amp; prompts on Gumroad</a></li>
+<li><a href="https://ko-fi.com/aidaily">Buy me a coffee on Ko-fi</a></li>
+<li><a href="https://buymeacoffee.com/felovery">Support on Buy Me a Coffee</a></li>
+</ul>
+<p class="meta">AI Nexus Daily is independent. Sponsor links help keep the newsletter free.</p>
+</div>
+
+<div class="nl-promo" style="margin:28px 0;padding:18px 20px;border:1px solid #2a2a40;border-radius:12px;background:#0f1020;color:#e5e7eb;font-family:system-ui,Arial">
+  <div style="font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#a78bfa;margin-bottom:6px">Sponsor &middot; AI Automation Daily</div>
+  <p style="margin:0 0 10px;line-height:1.6"><strong>Need this built for you?</strong> We design done-for-you AI automation &mdash; WhatsApp outreach, faceless video pipelines, content &amp; SEO engines, custom agents &mdash; that runs 24/7 at $0. <a href="mailto:felovery@gmail.com?subject=AI%20Automation%20project" style="color:#34d399">Email us &rarr;</a></p>
+  <p style="margin:0;font-size:14px"><a href="https://ai-gumroad-products.vercel.app/" target="_blank" rel="noopener" style="color:#fbbf24">&#128722; Free AI Kits</a> &nbsp;&middot;&nbsp; <a href="https://ko-fi.com/aidaily" target="_blank" rel="noopener" style="color:#fff">&#9749; Support on Ko-fi</a> &nbsp;&middot;&nbsp; <a href="https://buymeacoffee.com/felovery" target="_blank" rel="noopener" style="color:#ffd700">&#9749; Buy Me a Coffee</a></p>
+</div>
+<p style="font-size:12px;color:#9aa0aa;margin-top:8px">Some links are affiliate links; they cost you nothing and help keep this newsletter free.</p>
+
+<div class="footer">
+<p>AI Automation Daily &middot; December 15, 2026. Independent analysis of practical AI tools. Prices and benchmarks change quickly &mdash; verify before relying on them.</p>
+</div>
+</div>
+</body></html>
