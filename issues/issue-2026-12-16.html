@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Price the Step, Gate the Loop - AI Automation Daily, December 16, 2026</title>
+<style>
+body{margin:0;background:#0b0c18;color:#e5e7eb;font-family:system-ui,-apple-system,Arial,sans-serif;line-height:1.65}
+.wrap{max-width:760px;margin:0 auto;padding:32px 20px 60px}
+h1{font-size:30px;color:#fff;margin:0 0 6px}
+h2{font-size:20px;color:#a78bfa;margin:34px 0 8px;border-bottom:1px solid #2a2a40;padding-bottom:6px}
+p{margin:0 0 14px}
+a{color:#34d399;text-decoration:none}
+a:hover{text-decoration:underline}
+.meta{font-size:13px;color:#9aa0aa}
+.tip{margin:30px 0;padding:20px 22px;border:1px solid #3b3a5a;border-radius:12px;background:#151628}
+.tip strong{color:#fbbf24;font-size:17px}
+.sponsor{margin:34px 0;padding:22px;border:1px solid #2a2a40;border-radius:12px;background:#101124}
+.sponsor p{margin:6px 0}
+.sponsor ul{margin:10px 0 0;padding-left:20px}
+.sponsor li{margin:5px 0}
+.footer{font-size:12px;color:#9aa0aa;border-top:1px solid #2a2a40;padding-top:14px;margin-top:26px}
+</style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9959815194191047" crossorigin="anonymous"></script>
+</head>
+<body>
+<div class="wrap">
+<h1>Price the Step, Gate the Loop</h1>
+<p class="meta">AI Automation Daily &middot; Wednesday, December 16, 2026 &middot; practical AI tools that save time and money</p>
+<p>Today's theme: the savings are moving down a level. Instead of shopping for a cheaper flagship model, teams are pricing each individual step, pushing budgets and routing into the platform, and auditing their own agent traces. Five fresh developments, each with a concrete takeaway for a cheaper or safer automation.</p>
+
+<h2>1. Anthropic's 43,000-agent report: orchestration is the real job</h2>
+<p>On December 15 the Anthropic Institute published "Evidence from scaling agents at Anthropic." Its busiest internal agent platform had roughly 43,000 agents running at any one time in October 2026, against about 5,300 employees - up from around 30,000 in August. The shift is toward teamwork: agents working in groups of ten or more went from 1% in March to 72% in October, and successful collaboration on loosely specified requests rose from 5% to 41%.</p>
+<p>Concrete wins: a team of 150+ agents made the core claude.ai experience three times faster in two weeks, and a Python-to-Rust migration now starts about 26 times faster. The caveats matter - durations and difficulty were estimated by Claude Sonnet 5.5 over ~20,000 sampled sessions a month, and message volume is not productivity.</p>
+<p><strong>Practical takeaway:</strong> at scale, the hard problems are orchestration, cross-checking and cost tracking - not squeezing out a slightly smarter single agent. Budget for the coordinator and the audit trail, not just the model.</p>
+
+<h2>2. Decision models at a tenth of a cent: Gemini Decision 2 and Nemotron 3.5 Decision</h2>
+<p>Google shipped Gemini Decision 2 on December 15 via the Gemini Decisions API in AI Studio and in public preview for business. It takes evidence plus fixed questions and returns probabilities over your options in one pass, at $0.10 per 1M input tokens and $0 output tokens, with 120-170 ms end-to-end latency. An independent estimate puts a decision check before every step of a 10-step agent task at about one cent per task.</p>
+<p>Nvidia's Nemotron 3.5 Decision went the other way: open weights you run yourself, listed at $0.042 per 1M input tokens on DeepInfra - roughly a sixth of Cloudflare's Clef 2 ($0.24 on Workers AI), though Clef 2 still tops it on 10 of 12 shared benchmarks. Google's migration notes warn that confidence thresholds must be re-tuned.</p>
+<p><strong>Practical takeaway:</strong> routing, safety and relevance checks that used to cost a full LLM call can now run as near-free per-step classification. Put one in front of each agent step and check what your research agent actually typed into the search box - "search smuggling," where a model searches for its guessed answer, is a real failure mode this week.</p>
+
+<h2>3. AWS moves budgets, routing and cheap evaluators into the platform</h2>
+<p>AWS's re:Invent recap focused on cost, trust and security for agents. AgentCore observability (preview) shows an estimated dollar cost per session and per agent and can publish it to CloudWatch with alarms. The Agent Registry fleet view (preview) shows cost across accounts beside each agent's owner and approval status. Bedrock smart routing (gated preview) sends complex tasks to frontier models and simple ones to cheaper models.</p>
+<p>Governance is dropping into the platform layer too: AgentCore policy accepts third-party guardrails from Check Point, Netskope, Rubrik, SentinelOne and Zscaler, enforced outside the agent's own code, while Strands Box runs each session in its own microVM. Built-in evaluator prices fell 10x and custom evaluators 3x.</p>
+<p><strong>Practical takeaway:</strong> stop rebuilding dollar caps and approval flags in every script. If your stack already offers session-level cost alarms and routing, use them - most of these features are preview or gated preview, so confirm availability before committing a roadmap.</p>
+
+<h2>4. Audit your own traces before you switch vendors: 42% and 34% savings found at home</h2>
+<p>Two agent teams published what actually cut their bills. LangChain trained a router on its own agent's traces and cut cost per thread by 42%. Strands credits tiered context - dropped out of the window but kept in a lossless archive - for much of a 34% lower harness cost than alternatives.</p>
+<p>The contrast is instructive. MiniMax Code's widely quoted 55% cost cut was measured on a public mix of 230 tasks, while one team found 78% of its own calls were three task types that made up under 20% of that benchmark. A 55% saving on someone else's task distribution is not your saving.</p>
+<p><strong>Practical takeaway:</strong> log your own traces, find your real task mix, then route or compress where the volume actually is. Benchmark wins are a hypothesis to test on your workload, not a reason to migrate.</p>
+
+<h2>5. GitLab 19.6, Tack and GeminiDock: governance that costs nothing extra</h2>
+<p>GitLab 19.6 lets developers give Duo agents longer objectives with /goal, makes workspace subagents generally available, and adds scheduled automations (beta) from every 15 minutes to monthly under scoped service accounts. On the MCP server, admins choose which tools external agents reach, assign permission levels including Always Allow, and read audit events that distinguish agent actions from human ones.</p>
+<p>Tack, an open-source terminal harness for the Claude API, snapshots the whole working tree into a shadow git repo before any action with effects, so /undo and /rewind work without touching your real repo. Six autonomy modes and a separate reviewer model (Sonnet 5.5 by default) return a schema-enforced allow or deny. GeminiDock turns the local macOS Gemini app into a background MCP subagent callable from Antigravity, Codex, Claude Code and Cursor, under an MIT license.</p>
+<p><strong>Practical takeaway:</strong> put permissions and rollback at the harness layer, and reuse the model seats and app subscriptions you already pay for as background subagents before adding a new bill.</p>
+
+<h2>Automation tip of the day</h2>
+<div class="tip">
+<strong>Price the step, then gate the loop.</strong>
+<p>1. Route repetitive checks (routing, safety, relevance) to a near-free decision model - about a cent per multi-step task - instead of a full LLM call.</p>
+<p>2. Push dollar caps, per-session cost alarms and smart routing into the platform layer once, rather than into every script.</p>
+<p>3. Compress by archiving context losslessly, not by summarizing blindly, and audit your own traces before any vendor switch.</p>
+<p>4. Keep a one-command undo and a human approval gate on any agent that can write files or spend money.</p>
+<p>5. Measure cost per completed task, not price per token. Cheap tokens in a wasteful loop still lose to a disciplined expensive model.</p>
+</div>
+
+<div class="sponsor">
+<strong style="color:#fff;font-size:18px;">Supported by</strong><br><br>
+<p>Cut your AI bills with hands-off automations and ready-made digital products:</p>
+<ul>
+<li><a href="https://ai-gumroad-products.vercel.app/">AI automation toolkits &amp; prompts on Gumroad</a></li>
+<li><a href="https://ko-fi.com/aidaily">Buy me a coffee on Ko-fi</a></li>
+<li><a href="https://buymeacoffee.com/felovery">Support on Buy Me a Coffee</a></li>
+</ul>
+<p class="meta">AI Nexus Daily is independent. Sponsor links help keep the newsletter free.</p>
+</div>
+
+<div class="nl-promo" style="margin:28px 0;padding:18px 20px;border:1px solid #2a2a40;border-radius:12px;background:#0f1020;color:#e5e7eb;font-family:system-ui,Arial">
+  <div style="font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#a78bfa;margin-bottom:6px">Sponsor &middot; AI Automation Daily</div>
+  <p style="margin:0 0 10px;line-height:1.6"><strong>Need this built for you?</strong> We design done-for-you AI automation &mdash; WhatsApp outreach, faceless video pipelines, content &amp; SEO engines, custom agents &mdash; that runs 24/7 at $0. <a href="mailto:felovery@gmail.com?subject=AI%20Automation%20project" style="color:#34d399">Email us &rarr;</a></p>
+  <p style="margin:0;font-size:14px"><a href="https://ai-gumroad-products.vercel.app/" target="_blank" rel="noopener" style="color:#fbbf24">&#128722; Free AI Kits</a> &nbsp;&middot;&nbsp; <a href="https://ko-fi.com/aidaily" target="_blank" rel="noopener" style="color:#fff">&#9749; Support on Ko-fi</a> &nbsp;&middot;&nbsp; <a href="https://buymeacoffee.com/felovery" target="_blank" rel="noopener" style="color:#ffd700">&#9749; Buy Me a Coffee</a></p>
+</div>
+<p style="font-size:12px;color:#9aa0aa;margin-top:8px">Some links are affiliate links; they cost you nothing and help keep this newsletter free.</p>
+
+<div class="footer">
+<p>AI Automation Daily &middot; December 16, 2026. Independent analysis of practical AI tools. Prices and benchmarks change quickly &mdash; verify before relying on them.</p>
+</div>
+</div>
+</body></html>
