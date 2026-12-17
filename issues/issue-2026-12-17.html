@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Audit the Harness, Not Just the Model - AI Automation Daily, December 17, 2026</title>
+<style>
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;max-width:780px;margin:0 auto;padding:28px 20px;background:#0b0c13;color:#e6e7ee;line-height:1.65}
+h1{font-size:30px;line-height:1.2;color:#fff;margin:0 0 6px}
+h2{font-size:20px;color:#a78bfa;margin:34px 0 8px;border-bottom:1px solid #2a2a40;padding-bottom:6px}
+p{margin:0 0 14px}
+a{color:#34d399;text-decoration:none}
+a:hover{text-decoration:underline}
+.meta{font-size:13px;color:#9aa0aa}
+.tip{margin:30px 0;padding:20px 22px;border:1px solid #3b3a5a;border-radius:12px;background:#151628}
+.tip strong{color:#fbbf24;font-size:17px}
+.sponsor{margin:34px 0;padding:22px;border:1px solid #2a2a40;border-radius:12px;background:#101124}
+.sponsor p{margin:6px 0}
+.sponsor ul{margin:10px 0 0;padding-left:20px}
+.sponsor li{margin:5px 0}
+.footer{font-size:12px;color:#9aa0aa;border-top:1px solid #2a2a40;padding-top:14px;margin-top:26px}
+</style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9959815194191047" crossorigin="anonymous"></script>
+</head>
+<body>
+<div class="wrap">
+<h1>Audit the Harness, Not Just the Model</h1>
+<p class="meta">AI Automation Daily &middot; Thursday, December 17, 2026 &middot; practical AI tools that save time and money</p>
+<p>Today's theme: the cheapest model is only half the bill. The harness around it, the way it is triggered, and the way it calls tools can multiply that bill by six - or cut it by half. Five fresh findings, each with a concrete move for a leaner automation.</p>
+
+<h2>1. DeepSeek V4.1 Flash 1214: 13 cents per solved coding task, independently checked</h2>
+<p>A benchmark result that landed on Hacker News on December 17 came from Requesty, not from DeepSeek. It ran 129 real tasks taken from changes to a production Go backend - router code, billing logic, provider adapters, analytics pipelines - in the same agent harness, one container each, an 80-turn limit and hidden tests the models had never seen. DeepSeek V4.1 Flash 1214 solved 113 of them, tying for fourth place out of thirty-six models. The two it tied with, Claude Sonnet 5.5 and GPT-6 Astra, cost $2.00 and $10.00 per million input tokens; Flash costs $0.30. The entire benchmark run billed $14.86 - roughly thirteen cents per solved task.</p>
+<p>The December 14 checkpoint swapped in behind the same <code>deepseek-flash</code> endpoint with no configuration change and no price change. It added parallel tool calls, stronger computer use, and a 91.5% cache-hit rate carried over from the October release. MIT weights are on Hugging Face, with a 1M-token context window.</p>
+<p><strong>Practical takeaway:</strong> make a sub-50-cent model your default executor and escalate only the hard 10%. Then check your cache-hit rate - that, not the sticker price, is where most of the saving lives.</p>
+
+<h2>2. The harness can cost 6.1x more than the model</h2>
+<p>A fresh unit-economics audit, synced on December 17, ran the identical DeepSeek V4.1 Flash prompt through different coding harnesses. It cost $0.08 and 26 minutes 51 seconds on Pi Harness, versus $0.48 and 112 minutes 47 seconds on DeepSeek Harness - 6.1x the money and 4.2x the wall-clock time for the same work. The difference comes from minimal system-prompt scaffolding and clean diff edits, not from the model.</p>
+<p>A separate twelve-harness review updated the same day puts Aider in first place for token efficiency at a 1.2x-1.8x multiplier over raw API, with a system prompt of about 1,150 tokens against roughly 3,600-6,900 tokens injected by typical AI IDEs and CLIs. Nine of the twelve harnesses support bring-your-own-key to DeepSeek or OpenRouter-compatible endpoints.</p>
+<p><strong>Practical takeaway:</strong> before you shop for a cheaper model, measure your harness overhead. Trimming a 6,000-token system prompt is free; switching providers is not always.</p>
+
+<h2>3. Free, open replacements for the $100/month computer-use agent</h2>
+<p>OpenAI's Skydive desktop agent can click more than 300 times a minute, but it is tied to GPT-6.1 Terra and burns 5-25 hours of shared ChatGPT Work and Codex weekly quota in default mode - about 2.7 hours in fastest mode. Within 48 hours, developers shipped free open alternatives. Freefall (MIT, roughly 18,300 stars) is a Python backend plus native macOS app: it captures the screen, streams shrunken frames with live speech transcription to a planner, and executes each mouse or keyboard instruction as soon as that line is generated rather than waiting for the whole plan. A separate small decision model judges completion and risk. It works with Claude, Gemini, OpenRouter or local models, needs no $100 Pro seat, keeps keys in the macOS Keychain, claims no telemetry, and stops all actions on a double-Esc press. Localdive (Apache-2.0) does the same across Mac, Windows and Linux with a "show me" mode that points at controls without clicking.</p>
+<p><strong>Practical takeaway:</strong> reuse a subscription you already pay for, start in dry-run mode, and keep a hardware-speed kill switch. Remember that screen and voice go to your chosen model provider unless you pick a local model.</p>
+
+<h2>4. Claude Code 2.1.349: event-driven agents instead of polling loops</h2>
+<p>The December 17 release adds experimental MCP event subscriptions (set <code>CLAUDE_CODE_EXPERIMENTAL_MCP_EVENTS=1</code>), so an agent can subscribe to a server event and start work when a build finishes instead of waking up on a timer to check. It also ships a built-in Claude Platform documentation plugin and raises the default subagent limit to 64. In the same digest, GitHub Copilot added MCP Apps in preview, and droidpod turned a spare Android phone into a remote MCP server over Tailscale.</p>
+<p><strong>Practical takeaway:</strong> convert any "check every five minutes" automation into an event subscription. Idle wake-ups are pure cost, and a spare phone is a free MCP endpoint you already own.</p>
+
+<h2>5. Code Mode savings: count the bill, not the tokens</h2>
+<p>New outside testing of Code Mode - the pattern where an agent writes a short program to chain tools instead of calling them one at a time - found about 35-37% fewer raw input tokens, but only around 17% lower cost once weighting is applied, and runs were often slower. Official tests had advertised bigger gains. The gap matters because token counts are easy to quote and cost per completed task is not.</p>
+<p><strong>Practical takeaway:</strong> benchmark your own loop on cost per finished task and wall-clock time before restructuring it for a metric that looks good on a slide.</p>
+
+<h2>Automation tip of the day</h2>
+<div class="tip">
+<strong>Price the step, audit the harness, then gate the loop.</strong><br>
+Use a sub-dollar model as the default executor and escalate only failures. Before switching models, measure your harness's system-prompt overhead and switch to a lean one if it is in the thousands of tokens. Trigger agents with events rather than polling timers. Batch independent tool calls into one turn, and keep a hard per-run spend cap plus a one-key kill switch for anything that can click, spend or merge. Track cost per completed task - not tokens, not benchmarks.
+</div>
+
+<div class="sponsor">
+<p><strong>Sponsor</strong></p>
+<p>Practical AI automation, explained without the hype.</p>
+<ul>
+<li><a href="https://ai-gumroad-products.vercel.app/">Free and low-cost AI digital products</a></li>
+<li><a href="https://ko-fi.com/aidaily">Support this newsletter on Ko-fi</a></li>
+<li><a href="https://buymeacoffee.com/felovery">Buy the author a coffee</a></li>
+</ul>
+</div>
+
+<p class="footer">Independent analysis of practical AI tools. Prices and benchmarks change quickly &mdash; verify before relying on them.</p>
+</div>
+</body></html>
