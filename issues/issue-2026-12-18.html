@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Four Trained Agents Beat Sixteen - AI Automation Daily, December 18, 2026</title>
+<style>
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;max-width:780px;margin:0 auto;padding:28px 20px;background:#0b0c13;color:#e6e7ee;line-height:1.65}
+h1{font-size:30px;line-height:1.2;color:#fff;margin:0 0 6px}
+h2{font-size:20px;color:#a78bfa;margin:34px 0 8px;border-bottom:1px solid #2a2a40;padding-bottom:6px}
+p{margin:0 0 14px}
+a{color:#34d399;text-decoration:none}
+a:hover{text-decoration:underline}
+.meta{font-size:13px;color:#9aa0aa}
+.tip{margin:30px 0;padding:20px 22px;border:1px solid #3b3a5a;border-radius:12px;background:#151628}
+.tip strong{color:#fbbf24;font-size:17px}
+.sponsor{margin:34px 0;padding:22px;border:1px solid #2a2a40;border-radius:12px;background:#101124}
+.sponsor p{margin:6px 0}
+.sponsor ul{margin:10px 0 0;padding-left:20px}
+.sponsor li{margin:5px 0}
+.footer{font-size:12px;color:#9aa0aa;border-top:1px solid #2a2a40;padding-top:14px;margin-top:26px}
+</style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9959815194191047" crossorigin="anonymous"></script>
+</head>
+<body>
+<div class="wrap">
+<h1>Four Trained Agents Beat Sixteen</h1>
+<p class="meta">AI Automation Daily &middot; Friday, December 18, 2026 &middot; practical AI tools that save time and money</p>
+<p>Today's theme: throwing more agents at a problem is the expensive way to solve it. Teaching the agents you already have to cooperate, capping spend before each call, and downloading models you can run yourself all cut the bill without cutting the work. Five fresh findings, each with a concrete move for a leaner automation.</p>
+
+<h2>1. SmolSwarm-9B: four trained agents match sixteen base ones at 4.8x fewer tokens</h2>
+<p>Hugging Face published an open recipe on December 18 that fine-tunes Qwen3.5-9B on its own successful collaborations - a simple self-distillation, with agents coordinating through a shared message board and no central orchestrator. On a 400-problem AoPS Bench, four SmolSwarm-9B agents reached 76.0% using about 75,600 output tokens per problem. Sixteen base-model agents reached 74.6% using roughly 360,000 - a 4.8x difference - plus more than 2.4x faster derived latency and an 11.2-point gain on the hardest problems.</p>
+<p>The most useful result is a warning: training a model on individual solutions raised its solo score but dropped team accuracy from 69.8% to 60.6%, because 79% of those agents never posted a single message. The full recipe - weights, data, code and a terminal extension called Pi Swarm - is open, with an Apache 2.0 license on the model card.</p>
+<p><strong>Practical takeaway:</strong> before adding agents, log how many of your current ones stay silent. A better solo model is not automatically a better teammate, and silent-agent share moves before accuracy does.</p>
+
+<h2>2. Mistral 5 Nano: downloadable models at $0.105 per million input tokens</h2>
+<p>Mistral released preview open-weight models on December 17-18 built for running agents locally. Nano is 95B parameters with 7B active and fits on one GPU; Flash is 422B with 24B active and needs eight GPUs or two next-generation chips. The cost framing is explicit: at $0.105 per million input tokens - under a cent per thousand words - an agent that re-reads the same documents a hundred times costs almost nothing.</p>
+<p>Read the licence carefully. This is not a standard open-source grant: above $1bn revenue in a twelve-month period you need a separate commercial contract with Mistral. Quality numbers are vendor-reported with no independent replication yet.</p>
+<p><strong>Practical takeaway:</strong> for document-heavy loops, local weights turn re-reading from a metered expense into electricity. Check the revenue threshold before you build a product on it.</p>
+
+<h2>3. AWS Agent Tokenomics: cap the spend before every model call</h2>
+<p>AWS open-sourced a reference framework on December 17 built around three questions every agent team hits: what to optimise first, how to stop a session from spiralling, and how to prove the savings were real. It ships five techniques that can be toggled independently, and it enforces a cap before each model call - cross the line and execution halts with the exact rule named. Everything runs inside the customer's own account.</p>
+<p>The honest caveat: AWS published no savings figures from its own example; the only number came from a partner.</p>
+<p><strong>Practical takeaway:</strong> a cap checked before inference is worth more than a dashboard that reports the overrun hours later. Put the limit in the call path, not the report.</p>
+
+<h2>4. ADK for Java 2.0: retries, timeouts and approval gates become configuration</h2>
+<p>Google's Agent Development Kit for Java 2.0, announced December 17, gives JVM teams deterministic control over the order of LLM agents, business logic and tools. Nodes pass typed return values directly to each other, construction-time validation catches wiring mistakes early, and per-node retries, timeouts and human-approval pause/resume come built in, with bidirectional Spring AI and Spring Boot integration on Java 17+.</p>
+<p><strong>Practical takeaway:</strong> the saving here is engineering time and rework. Anything you would otherwise hand-code as retry and approval glue is a config property - and a graph you can inspect is a graph you can debug.</p>
+
+<h2>5. Claude Code's rewritten playbook: configure the environment, not the prompt</h2>
+<p>On December 17 the Claude Code team rewrote its best-practices guide, shifting emphasis from clever prompting to environment setup: clear stale CLAUDE.md instructions, replace manual approvals with auto mode plus deny rules, isolate long-running jobs in sandboxes and cloud sessions, and validate with tests, Stop hooks and CI. In a related launch, Cohere released North Code, an enterprise coding-agent platform with per-person and per-team budget caps plus an audit log of every model call. Cohere reports engineers used it over three times as much as their previous most-used tool within weeks of internal rollout - a vendor figure.</p>
+<p><strong>Practical takeaway:</strong> a bloated instruction file is a recurring tax on every turn. Prune it once, then let hooks and CI do the checking instead of spending model tokens on it.</p>
+
+<h2>Automation tip of the day</h2>
+<div class="tip">
+<strong>Train the team, price the step, and gate the loop.</strong><br>
+Before you add a sixth agent, measure how many of the current five actually communicate. Route routine work to a cheap or locally hosted model, and let a hard per-run cap halt execution before the next call rather than after the invoice. Trigger agents from events, not polling timers. Keep system prompts short, keep an audit trail of tool calls, and benchmark cost per finished task - not token counts, not benchmark scores.
+</div>
+
+<div class="sponsor">
+<p><strong>Sponsor</strong></p>
+<p>Practical AI automation, explained without the hype.</p>
+<ul>
+<li><a href="https://ai-gumroad-products.vercel.app/">Free and low-cost AI digital products</a></li>
+<li><a href="https://ko-fi.com/aidaily">Support this newsletter on Ko-fi</a></li>
+<li><a href="https://buymeacoffee.com/felovery">Buy the author a coffee</a></li>
+</ul>
+</div>
+
+<p class="footer">Independent analysis of practical AI tools. Prices and benchmarks change quickly &mdash; verify before relying on them.</p>
+</div>
+
+<div class="nl-promo" style="margin:28px 0;padding:18px 20px;border:1px solid #2a2a40;border-radius:12px;background:#0f1020;color:#e5e7eb;font-family:system-ui,Arial">
+  <div style="font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#a78bfa;margin-bottom:6px">Sponsor &middot; AI Automation Daily</div>
+  <p style="margin:0 0 10px;line-height:1.6"><strong>Need this built for you?</strong> We design done-for-you AI automation &mdash; WhatsApp outreach, faceless video pipelines, content &amp; SEO engines, custom agents &mdash; that runs 24/7 at $0. <a href="mailto:felovery@gmail.com?subject=AI%20Automation%20project" style="color:#34d399">Email us &rarr;</a></p>
+  <p style="margin:0;font-size:14px"><a href="https://ai-gumroad-products.vercel.app/" target="_blank" rel="noopener" style="color:#fbbf24">&#128722; Free AI Kits</a> &nbsp;&middot;&nbsp; <a href="https://ko-fi.com/aidaily" target="_blank" rel="noopener" style="color:#fff">&#9749; Support on Ko-fi</a> &nbsp;&middot;&nbsp; <a href="https://buymeacoffee.com/felovery" target="_blank" rel="noopener" style="color:#ffd700">&#9749; Buy Me a Coffee</a></p>
+</div>
+<p style="font-size:12px;color:#9aa0aa;margin-top:8px">Some links are affiliate links; they cost you nothing and help keep this newsletter free.</p>
+</body></html>
