@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gemini Helium Cuts Output Tokens 40% - AI Automation Daily, December 19, 2026</title>
+<style>
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;max-width:780px;margin:0 auto;padding:28px 20px;background:#0b0c13;color:#e6e7ee;line-height:1.65}
+h1{font-size:30px;line-height:1.2;color:#fff;margin:0 0 6px}
+h2{font-size:20px;color:#a78bfa;margin:34px 0 8px;border-bottom:1px solid #2a2a40;padding-bottom:6px}
+p{margin:0 0 14px}
+a{color:#34d399;text-decoration:none}
+a:hover{text-decoration:underline}
+.meta{font-size:13px;color:#9aa0aa}
+.tip{margin:30px 0;padding:20px 22px;border:1px solid #3b3a5a;border-radius:12px;background:#151628}
+.tip strong{color:#fbbf24;font-size:17px}
+.sponsor{margin:34px 0;padding:22px;border:1px solid #2a2a40;border-radius:12px;background:#101124}
+.sponsor p{margin:6px 0}
+.sponsor ul{margin:10px 0 0;padding-left:20px}
+.sponsor li{margin:5px 0}
+.footer{font-size:12px;color:#9aa0aa;border-top:1px solid #2a2a40;padding-top:14px;margin-top:26px}
+</style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9959815194191047" crossorigin="anonymous"></script>
+</head>
+<body>
+<div class="wrap">
+<h1>Gemini Helium Cuts Output Tokens 40%</h1>
+<p class="meta">AI Automation Daily &middot; Saturday, December 19, 2026 &middot; practical AI tools that save time and money</p>
+<p>The theme today: the bill is no longer set by the price per token, but by how many tokens and round trips a model needs to finish a job. A new midrange model does the same work with 40% fewer output tokens, a 450x-cheaper evaluator makes it affordable to grade every agent run, and an open harness adapter teaches a local model to think hard while spending little. Five fresh findings, each with a concrete move for a leaner automation.</p>
+
+<h2>1. Gemini Helium: same top score, 40% fewer output tokens</h2>
+<p>Google DeepMind shipped Gemini Helium on December 18. At its default thinking setting it matches the highest intelligence score of the previous Hydrogen while emitting over 40% fewer output tokens. Internal live coding tests put estimated cost 20-30% lower at medium thinking and coding turns up to 2x faster at xhigh. Pricing is unchanged at USD 1.50 per million input and USD 7.50 per million output tokens with a 1M-token context - about 25% below comparable GPT-6.2 Sol and Claude Sonnet 5.5 rates. On Artificial Analysis Intelligence Index v5.1 it scores 55 at xhigh, on Zapier AutomationBench v1.5 it scores 52.0% on multi-step business workflows, and it ranks in the top ten on WebDev with 43% less median agent time.</p>
+<p><strong>Practical takeaway:</strong> for high-volume subagent loops, swap the model name in your existing config and compare bills. If the work is targeted bug fixes, code review or file search, a cheaper midrange model may deliver the same result for a third of the spend.</p>
+
+<h2>2. LangChain raven-1: grade every agent run, not a sample</h2>
+<p>LangChain released raven-1 on December 19, a model built to evaluate whole agent trajectories. It returns evidence spans pointing to the exact messages and tool calls behind a result, instead of a bare score. LangChain prices it at USD 0.00075 per request plus USD 0.0025 per million input tokens, and claims 90% of Opus 5.5 evaluation accuracy at 450x lower cost.</p>
+<p><strong>Practical takeaway:</strong> at fractions of a cent per run, you can evaluate every production agent execution rather than sampling a few. When a job fails, you jump straight to the offending tool call instead of replaying the whole transcript with an expensive frontier model.</p>
+
+<h2>3. Hugging Face Qwen4 harness adapter: think like high, spend like low</h2>
+<p>On December 18 Hugging Face open-sourced Qwen4-35B-A3B-pi-adapted under Apache 2.0: one LoRA adapter for the Pi coding agent that covers low, high and xhigh reasoning effort, plus a merged 60 GB Q8_0 GGUF for local llama.cpp. Trained with a length penalty across effort levels, it keeps solve rates within noise on SWE-bench Pro while cutting output tokens per solved attempt by 19-33% and tool calls by 9-17%. At high effort it matches the base model score of 69.3% using 21% fewer output tokens than the base model at low effort.</p>
+<p><strong>Practical takeaway:</strong> if your agent runs locally or on a cheap open model, a single small adapter can buy frontier-style reasoning on demand without the usual token bill. Test the 60 GB build against your current model before paying per call.</p>
+
+<h2>4. OmniRoute: pool hundreds of free tiers behind one endpoint</h2>
+<p>OmniRoute (MIT, updated December 18) puts the free tiers of dozens of providers plus your own paid keys behind a single OpenAI-compatible /v1 endpoint. It tracks roughly 11.8B free tokens a month across 500+ providers and 300+ free models, chooses a route per request, fails over when a quota runs out, and adds caching and token compression. It works with Claude Code, Codex, Cursor, Cline and Copilot.</p>
+<p><strong>Practical takeaway:</strong> instead of buying a bigger API key, point your existing agent at a free-tier router for the mechanical steps and keep your paid key for planning. Watch for provider terms of service and route stability before trusting it with production traffic.</p>
+
+<h2>5. Tura: skip the model round trip for deterministic steps</h2>
+<p>Tura-AI/tura is an open-source agent runtime that organises a task as a runtime-managed command graph. When the next step is deterministic it keeps executing instead of sending the full growing context back to the model for another decision. On 20 DeepSWE v1.1 tasks run three times each, Tura used 77.5% fewer total tokens than Codex CLI at a similar success rate (65.0% vs 63.3%), or reached 80.0% success - 16.7 points higher - while still using 31.1% fewer tokens.</p>
+<p><strong>Practical takeaway:</strong> every tool result should not trigger a fresh model call. If your workflow has fixed sequences, encode them once as a graph and let the runtime carry them out; reserve model reasoning for the steps that genuinely need judgement.</p>
+
+<div class="tip">
+<strong>Automation tip of the day: price the finished step, not the token.</strong><br>
+Check how many tokens and round trips a task actually consumes, not the headline rate. Route routine work to a cheaper midrange model, evaluate every run with a low-cost trajectory grader, and compress or localise the steps that repeat. Add a hard per-run cap before the next call, keep an audit trail of tool calls, and benchmark cost per completed task - not token counts, not benchmark scores.
+</div>
+
+<div class="sponsor">
+<p><strong>Sponsor</strong></p>
+<p>Practical AI automation, explained without the hype.</p>
+<ul>
+<li><a href="https://ai-gumroad-products.vercel.app/">Free and low-cost AI digital products</a></li>
+<li><a href="https://ko-fi.com/aidaily">Support this newsletter on Ko-fi</a></li>
+<li><a href="https://buymeacoffee.com/felovery">Buy the author a coffee</a></li>
+</ul>
+</div>
+
+<p class="footer">Independent analysis of practical AI tools. Prices and benchmarks change quickly &mdash; verify before relying on them.</p>
+</div>
+
+<div class="nl-promo" style="margin:28px 0;padding:18px 20px;border:1px solid #2a2a40;border-radius:12px;background:#0f1020;color:#e5e7eb;font-family:system-ui,Arial">
+  <div style="font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#a78bfa;margin-bottom:6px">Sponsor &middot; AI Automation Daily</div>
+  <p style="margin:0 0 10px;line-height:1.6"><strong>Need this built for you?</strong> We design done-for-you AI automation &mdash; WhatsApp outreach, faceless video pipelines, content &amp; SEO engines, custom agents &mdash; that runs 24/7 at USD 0. <a href="mailto:felovery@gmail.com?subject=AI%20Automation%20project" style="color:#34d399">Email us &rarr;</a></p>
+  <p style="margin:0;font-size:14px"><a href="https://ai-gumroad-products.vercel.app/" target="_blank" rel="noopener" style="color:#fbbf24">&#128722; Free AI Kits</a> &nbsp;&middot;&nbsp; <a href="https://ko-fi.com/aidaily" target="_blank" rel="noopener" style="color:#fff">&#9749; Support on Ko-fi</a> &nbsp;&middot;&nbsp; <a href="https://buymeacoffee.com/felovery" target="_blank" rel="noopener" style="color:#ffd700">&#9749; Buy Me a Coffee</a></p>
+</div>
+<p style="font-size:12px;color:#9aa0aa;margin-top:8px">Some links are affiliate links; they cost you nothing and help keep this newsletter free.</p>
+</body></html>
