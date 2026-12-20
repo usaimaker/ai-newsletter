@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cut Agent Token Waste at the Source - AI Automation Daily, December 20, 2026</title>
+<style>
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;max-width:780px;margin:0 auto;padding:28px 20px;background:#0b0c13;color:#e6e7ee;line-height:1.65}
+h1{font-size:30px;line-height:1.2;color:#fff;margin:0 0 6px}
+h2{font-size:20px;color:#a78bfa;margin:34px 0 8px;border-bottom:1px solid #2a2a40;padding-bottom:6px}
+p{margin:0 0 14px}
+a{color:#34d399;text-decoration:none}
+a:hover{text-decoration:underline}
+.meta{font-size:13px;color:#9aa0aa}
+.tip{margin:30px 0;padding:20px 22px;border:1px solid #3b3a5a;border-radius:12px;background:#151628}
+.tip strong{color:#fbbf24;font-size:17px}
+.sponsor{margin:34px 0;padding:22px;border:1px solid #2a2a40;border-radius:12px;background:#101124}
+.sponsor p{margin:6px 0}
+.sponsor ul{margin:10px 0 0;padding-left:20px}
+.sponsor li{margin:5px 0}
+.footer{font-size:12px;color:#9aa0aa;border-top:1px solid #2a2a40;padding-top:14px;margin-top:26px}
+</style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9959815194191047" crossorigin="anonymous"></script>
+</head>
+<body>
+<div class="wrap">
+<h1>Cut Agent Token Waste at the Source</h1>
+<p class="meta">AI Automation Daily &middot; Sunday, December 20, 2026 &middot; practical AI tools that save time and money</p>
+<p>This weekend the savings moved upstream: less searching, leaner harnesses, cheaper token wallets and free tiers that absorb the boring steps. Five fresh findings, each with a concrete move for a leaner automation.</p>
+
+<h2>1. SpannerCG: a shared code graph that cuts coding-agent tokens up to 50%</h2>
+<p>Google open-sourced SpannerCG on December 19, an MIT-licensed code-graph indexer and MCP server. A platform team indexes each repo once in CI/CD, storing symbol definitions, call paths and cross-repo dependencies as a graph; Claude Code, OpenAI Codex and Antigravity then query exact code slices instead of grepping and re-reading whole files. In internal A/B tests on large multi-file repos Google reports up to 50% fewer tokens and 65% fewer tool calls, because agents otherwise burn 40-60% of turns just finding code. Caveats: the figures are vendor-reported with no third-party benchmark, the tool is a fork of the 80.5k-star CodeGraph project, and the shared setup needs a billed Spanner instance (a free 90-day single-machine Developer edition exists).</p>
+<p><strong>Practical takeaway:</strong> if agents repeatedly scan the same large repo, index it once and let every worker query the graph. The saving compounds across every session and every developer.</p>
+
+<h2>2. Vercel Token Pass: $5 a month for up to $100 of open-weight tokens</h2>
+<p>On December 18 Vercel cut its Token Pass subscription to $5 per team per month for up to $100 in list-price model usage through AI Gateway, with a 20% allowance per rolling five-hour window. Token Pass Plus is $20 for up to $200 with no throttle. Covered models include Kimi K3.1 Pro, GLM 5.3 and 5.3 Flash, DeepSeek V4.1 Flash and Amazon Ergo 1.0, served with Zero Data Retention. A $10 Holiday Bundle adds the first month of Vercel Pro plus Token Pass through January 3, 2027. It works in any coding agent on the Gateway, and at $5 it undercuts the headline price of most competing subscriptions.</p>
+<p><strong>Practical takeaway:</strong> for high-volume mechanical steps, a flat $5 wallet can replace a metered API key. Watch the five-hour pacing and use the cheaper models first so the allowance stretches further.</p>
+
+<h2>3. Microsoft FreeHand: a 200-word harness that beats the first-party tools</h2>
+<p>FreeHand (MIT, arXiv 2612.02442) was pushed again on December 19 and has about 13,700 GitHub stars. Its whole design is a roughly 200-word prompt, one bash tool, model-managed context and a live meter for tokens, cache, cost and time. Across 11 settings spanning five benchmarks and three frontier model families it beat Codex, Claude Code and Gemini CLI in every one, by 5.1 points on average at 45-49% lower cost and 17-62% faster. The important caveat: with weaker models the first-party harnesses win again, so this only pays off with frontier models, and it runs commands with your permissions.</p>
+<p><strong>Practical takeaway:</strong> harness overhead is now a measurable line item. Compare your current agent scaffold with a minimal one on one real task before paying for more tokens; run it in a container.</p>
+
+<h2>4. Agentrail: open-source gateway that tells real agents from credit farms</h2>
+<p>Agentrail launched on December 19 with an Apache-2.0 self-hostable core. It traces agent journeys across web, docs, API, CLI, MCP and A2A, runs sandbox evals across nine agent harnesses, and adds Actor Trust plus an Agent Gateway so a customer's agent can use your product while free-credit farms are blocked at runtime with scoped OAuth 2.1 and human approvals. The free cloud tier covers 1M events, 5,000 agent journeys and 10 managed evals a month with no card.</p>
+<p><strong>Practical takeaway:</strong> if you expose an MCP server or API to agents, add a gateway that measures which tools are actually called and gates abuse. A free tier is enough to see where your agent traffic really goes.</p>
+
+<h2>5. ABBYY FineParser: 1,000 free pages a month, up to 40% fewer document tokens</h2>
+<p>ABBYY launched FineParser on December 19 as a self-hosted, CPU-only Docker container with one HTTP API, no SDK and no cloud account. It turns messy PDFs into DocLang, an AI-native markup co-developed with IBM, NVIDIA, Red Hat and the Linux Foundation, alongside JSON, ALTO and XML in 208 languages, and deploys in under five minutes. ABBYY claims structured DocLang cuts downstream LLM token costs by up to 40% versus flattening tables and layout into plain text. The free tier covers 1,000 pages a month for the first year.</p>
+<p><strong>Practical takeaway:</strong> document pipelines often waste tokens by destroying layout before the model sees it. Parse into a structure-preserving format on the free tier and measure tokens per page before buying more capacity.</p>
+
+<div class="tip">
+<strong>Automation tip of the day: cut waste at the source, then price the finished job.</strong><br>
+Index code once instead of re-reading it, use a minimal harness for frontier models, and keep deterministic document parsing out of the paid token stream. Route routine steps to a cheap wallet or free tier, add a hard per-run cap and an approval gate, then benchmark cost per completed task. "Up to" savings are vendor claims - pilot each one against a single real workflow before you rolled it out everywhere.
+</div>
+
+<div class="sponsor">
+<p><strong>Sponsor</strong></p>
+<p>Practical AI automation, explained without the hype.</p>
+<ul>
+<li><a href="https://ai-gumroad-products.vercel.app/">Free and low-cost AI digital products</a></li>
+<li><a href="https://ko-fi.com/aidaily">Support this newsletter on Ko-fi</a></li>
+<li><a href="https://buymeacoffee.com/felovery">Buy the author a coffee</a></li>
+</ul>
+</div>
+
+<p class="footer">Independent analysis of practical AI tools. Prices and benchmarks change quickly &mdash; verify before relying on them.</p>
+</div>
+
+<div class="nl-promo" style="margin:28px 0;padding:18px 20px;border:1px solid #2a2a40;border-radius:12px;background:#0f1020;color:#e5e7eb;font-family:system-ui,Arial">
+  <div style="font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#a78bfa;margin-bottom:6px">Sponsor &middot; AI Automation Daily</div>
+  <p style="margin:0 0 10px;line-height:1.6"><strong>Need this built for you?</strong> We design done-for-you AI automation &mdash; WhatsApp outreach, faceless video pipelines, content &amp; SEO engines, custom agents &mdash; that runs 24/7 at USD 0. <a href="mailto:felovery@gmail.com?subject=AI%20Automation%20project" style="color:#34d399">Email us &rarr;</a></p>
+  <p style="margin:0;font-size:14px"><a href="https://ai-gumroad-products.vercel.app/" target="_blank" rel="noopener" style="color:#fbbf24">&#128722; Free AI Kits</a> &nbsp;&middot;&nbsp; <a href="https://ko-fi.com/aidaily" target="_blank" rel="noopener" style="color:#fff">&#9749; Support on Ko-fi</a> &nbsp;&middot;&nbsp; <a href="https://buymeacoffee.com/felovery" target="_blank" rel="noopener" style="color:#ffd700">&#9749; Buy Me a Coffee</a></p>
+</div>
+<p style="font-size:12px;color:#9aa0aa;margin-top:8px">Some links are affiliate links; they cost you nothing and help keep this newsletter free.</p>
+</body></html>
