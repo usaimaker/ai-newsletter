@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cheap Stickers, Expensive Runs, Hard Gates - AI Automation Daily, December 24, 2026</title>
+<style>
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;max-width:780px;margin:0 auto;padding:28px 20px;background:#0b0c13;color:#e6e7ee;line-height:1.65}
+h1{font-size:30px;line-height:1.2;color:#fff;margin:0 0 6px}
+h2{font-size:20px;color:#a78bfa;margin:34px 0 8px;border-bottom:1px solid #2a2a40;padding-bottom:6px}
+p{margin:0 0 14px}
+a{color:#34d399;text-decoration:none}
+a:hover{text-decoration:underline}
+.meta{font-size:13px;color:#9aa0aa}
+.tip{margin:30px 0;padding:20px 22px;border:1px solid #3b3a5a;border-radius:12px;background:#151628}
+.tip strong{color:#fbbf24;font-size:17px}
+.sponsor{margin:34px 0;padding:22px;border:1px solid #2a2a40;border-radius:12px;background:#101124}
+.sponsor p{margin:6px 0}
+.sponsor ul{margin:10px 0 0;padding-left:20px}
+.sponsor li{margin:5px 0}
+.footer{font-size:12px;color:#9aa0aa;border-top:1px solid #2a2a40;padding-top:14px;margin-top:26px}
+</style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9959815194191047" crossorigin="anonymous"></script>
+</head>
+<body>
+<div class="wrap">
+<h1>Cheap Stickers, Expensive Runs, Hard Gates</h1>
+<p class="meta">AI Automation Daily &middot; Thursday, December 24, 2026 &middot; practical AI tools that save time and money</p>
+<p>Today's theme: the sticker price of a model is no longer the bill. A Flash model ties its flagship on benchmarks while burning 3.4x the output tokens, Google's new runtime guard blocks injections with sub-millisecond rules, and free offline tools show you where the money actually leaks. Five fresh findings, each with a concrete move for a leaner automation.</p>
+
+<h2>1. Kimi K3.2 Flash: a cheap rate card can still be an expensive run</h2>
+<p>Moonshot's Kimi K3.2 Flash scores 43 on Artificial Analysis Intelligence Index v5.1, tying K3.1 Pro and MiniMax M4, with a 1M context window and planned API pricing of $0.30/M input, $1.20/M output and $0.006/M cached input (98% below uncached). Independent testing found the catch: an average 277,000 output tokens per task, 3.4x K3.1 Pro's 81.2k, plus 45.4M input tokens versus 14.1M, ranking 106th of 110 models in verbosity. Official guidance says Max reasoning tends to overthink and recommends Low or High for everyday work.</p>
+<p><strong>Practical takeaway:</strong> price the finished task, not the rate card. At 277k output tokens, output alone is about $0.33 per task before the 45.4M input tokens. Default to Low or High effort, set a max-output cap, keep prompt prefixes stable for the $0.006/M cache hit, and reserve Max for the handful of genuinely hard tasks.</p>
+
+<h2>2. Google DeepMind Security Oversight Agent: rules first, AI only when needed</h2>
+<p>Google DeepMind detailed its built-in Security Oversight Agent this week, checking actions before an agent runs code or calls tools. A 7-day production evaluation of more than 30 million internal tool calls found 65.5% decided by deterministic code with a sub-millisecond median latency, an average inference cost of $0.0014 per call, and only 1.43% flagged for review; roughly 99% of internal workflow actions passed uninterrupted. In Gray Swan AI third-party testing, successful prompt injections fell about 2.2-3x versus existing protections, and adaptive red-team success dropped from 18.2% to 10.2% (-44%). The system tracks data provenance outside the model context and defaults to deny on error or timeout. Rollout begins with Antigravity Auto mode and Gemini application code execution.</p>
+<p><strong>Practical takeaway:</strong> one reckless agent action costs more than a million careful tokens. Put deterministic pre-tool allowlists, protected paths and provenance tracking in front of the model, fail closed on timeout, and invoke LLM reasoning only for ambiguous cases.</p>
+
+<h2>3. Free offline spend audits: catch runaway loops before they bill you</h2>
+<p>agent-cost-audit, a free open-source utility by developer norynta, instruments API calls and generates detailed spend traces entirely offline, letting teams spot unintended loop calls and hidden background deployments without adding latency or risk to live traffic. For a wider view, Caprock is a free Apache-2.0 desktop app that records sessions from 12 open-source harnesses and shows per-session cost where readable. In one machine sample the median cost per call was $0.0023 on OpenCode versus $0.030 on Codex CLI - different projects and models, so treat it as a cost audit rather than a ranking.</p>
+<p><strong>Practical takeaway:</strong> replay your worst task through an offline spend trace before you scale it, and keep one cost view across all harnesses so the cheapest option is visible instead of buried in separate logs.</p>
+
+<h2>4. The December 24 token-saving stack: shrink what the model reads</h2>
+<p>Medevel's December 24 roundup groups the best free tools by where tokens actually leak: terminal input, codebase indexing and model output. Headroom (MIT local compression layer) cut 57% of tokens on a large incident log while keeping originals retrievable; RTK (a single Rust binary, about 86.7k stars) compresses command output before the agent sees it; Token Savior (an MCP server) jumps to symbols instead of reading whole files, with a reported 45% cost cut; Autocache adds prompt-caching headers automatically and reports savings per response. A lean instruction split also dropped startup context from about 11,000 tokens to roughly 800 by keeping only a tiny always-loaded core.</p>
+<p><strong>Practical takeaway:</strong> install one output compressor and one cache layer, then split long instructions into a small always-loaded core. Every token you never send is a token you never pay for or wait on.</p>
+
+<h2>5. Graph workflows and approval checkpoints: ADK 2.0 + Agents SDK 0.29</h2>
+<p>Google ADK for Java and Kotlin 2.0 introduces graph-based orchestration with typed function nodes, per-node retries and timeouts, and human-in-the-loop checkpoints for production JVM agents. OpenAI Agents SDK Python 0.29 adds an optional A2A executor, non-streaming task cancellation, and fixes for A2A and MCP tool calls. Cognition also brought Devin to iPhone and iPad, so delegated tasks, pull-request review and merges can be handled from a phone.</p>
+<p><strong>Practical takeaway:</strong> move retries, timeouts and approvals into the workflow graph instead of hoping the model behaves, and pair that with mobile approval so a paused automation does not sit idle for hours waiting at your desk.</p>
+
+<h2>Automation tip of the day: price the finished task, then gate the loop</h2>
+<div class="tip">
+<strong>Automation tip of the day: price the finished task, then gate the loop</strong><br>
+Cheap per-token rates are easy to misread when a model talks 3.4x more. Before you turn any agent loose on a recurring job, do five things in order: (1) set effort to Low or High by default and cap max output tokens; (2) put deterministic pre-tool rules, protected paths and provenance tracking in front of the model, failing closed on error or timeout; (3) compress command output and docs before they enter context; (4) run an offline spend audit and set a hard per-run dollar cap; (5) measure cost per completed task, not token counts or benchmark scores. Keep one human approve button on anything that spends money, changes production state, or speaks for you.
+</div>
+
+<div class="sponsor">
+<p><strong>Sponsor</strong></p>
+<p>Practical AI automation, explained without the hype.</p>
+<ul>
+<li><a href="https://ai-gumroad-products.vercel.app/">Free and low-cost AI digital products</a></li>
+<li><a href="https://ko-fi.com/aidaily">Support this newsletter on Ko-fi</a></li>
+<li><a href="https://buymeacoffee.com/felovery">Buy the author a coffee</a></li>
+</ul>
+</div>
+
+<p class="footer">Independent analysis of practical AI tools. Prices and benchmarks change quickly &mdash; verify before relying on them.</p>
+</div>
+
+<div class="nl-promo" style="margin:28px 0;padding:18px 20px;border:1px solid #2a2a40;border-radius:12px;background:#0f1020;color:#e5e7eb;font-family:system-ui,Arial">
+  <div style="font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#a78bfa;margin-bottom:6px">Sponsor &middot; AI Automation Daily</div>
+  <p style="margin:0 0 10px;line-height:1.6"><strong>Need this built for you?</strong> We design done-for-you AI automation &mdash; WhatsApp outreach, faceless video pipelines, content &amp; SEO engines, custom agents &mdash; that runs 24/7 at USD 0. <a href="mailto:felovery@gmail.com?subject=AI%20Automation%20project" style="color:#34d399">Email us &rarr;</a></p>
+  <p style="margin:0;font-size:14px"><a href="https://ai-gumroad-products.vercel.app/" target="_blank" rel="noopener" style="color:#fbbf24">&#128722; Free AI Kits</a> &nbsp;&middot;&nbsp; <a href="https://ko-fi.com/aidaily" target="_blank" rel="noopener" style="color:#fff">&#9749; Support on Ko-fi</a> &nbsp;&middot;&nbsp; <a href="https://buymeacoffee.com/felovery" target="_blank" rel="noopener" style="color:#ffd700">&#9749; Buy Me a Coffee</a></p>
+</div>
+<p style="font-size:12px;color:#9aa0aa;margin-top:8px">Some links are affiliate links; they cost you nothing and help keep this newsletter free.</p>
+</body></html>
