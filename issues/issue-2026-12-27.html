@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Route by Complexity, Write Lean Code, Slice the File &middot; AI Automation Daily</title>
+<style>
+body{margin:0;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;max-width:780px;margin:0 auto;padding:28px 20px;background:#0b0c13;color:#e6e7ee;line-height:1.65}
+h1{font-size:30px;line-height:1.2;color:#fff;margin:0 0 6px}
+h2{font-size:20px;color:#a78bfa;margin:34px 0 8px;border-bottom:1px solid #2a2a40;padding-bottom:6px}
+p{margin:0 0 14px}
+a{color:#34d399;text-decoration:none}
+a:hover{text-decoration:underline}
+.meta{font-size:13px;color:#9aa0aa}
+.tip{margin:30px 0;padding:20px 22px;border:1px solid #3b3a5a;border-radius:12px;background:#151628}
+.tip strong{color:#fbbf24;font-size:17px}
+.sponsor{margin:34px 0;padding:22px;border:1px solid #2a2a40;border-radius:12px;background:#101124}
+.sponsor p{margin:6px 0}
+.sponsor ul{margin:10px 0 0;padding-left:20px}
+.sponsor li{margin:5px 0}
+.footer{font-size:12px;color:#9aa0aa;border-top:1px solid #2a2a40;padding-top:14px;margin-top:26px}
+</style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9959815194191047" crossorigin="anonymous"></script>
+</head>
+<body>
+<div class="wrap">
+<h1>Route by Complexity, Write Lean Code, Slice the File</h1>
+<p class="meta">AI Automation Daily &middot; Sunday, December 27, 2026 &middot; practical AI tools that save time and money</p>
+<p>Today's theme: most AI waste happens before the model is even chosen. A new open-source gateway picks the cheapest tier that can handle each request, NVIDIA's open skill stops agents from writing bloated code in the first place, and Google's file slicing lets you pay only for the pages you actually read. Five fresh findings, each with a concrete move for a leaner automation.</p>
+
+<h2>1. Miser: an open-source gateway that picks the right model tier for you</h2>
+<p>Miser, an open-source Rust gateway surfaced on Show Hacker News on December 27, sits in front of OpenRouter with an OpenAI-compatible endpoint. It classifies each chat request by complexity using TypeSafe's Jev evaluation model and sends it to the model configured for that tier, with optional catalog routing to cheaper eligible models. The authors report 89.7% exact-tier and 100% adjacent-tier accuracy on 116 held-out cases, with 6.9% under-routing, and estimate Jev classification at about $0.05 per 1,000 calls. A separate 10-case historical benchmark scored 0.97 mean quality (90% pass) versus 0.90 (70% pass) for OpenRouter Auto. Both are small, project-reported tests, not independent guarantees.</p>
+<p><strong>Practical takeaway:</strong> Miser also ships inline data-loss prevention, exact and semantic caching, quality-gate escalation, budgets, quotas and per-key policies. DLP and semantic caching are off by default, so switch them on before handling sensitive data; a heuristic classifier mode needs no Jev API key if you want to try tiered routing free first. Set a hard budget, enable escalation, and measure cost per finished task against your current setup.</p>
+
+<h2>2. NVIDIA's nano-skill: write lean code on the first pass, not after</h2>
+<p>On December 25, NVIDIA researcher Yukang Chen open-sourced nano-code2video and its companion nano-skill. Coding agents write code to build editable 3D scenes in Blender rather than generating pixels, leaving a scene file you can actually revise. The 40-second rally-car demo is a reminder of scale: 515 agents, 33 hours, 6.28 billion tokens and $4,518.60 in model cost. nano-skill is an always-on instruction that makes agents write concise code from line one, moving savings upstream of the earlier Nanolize approach that rewrote bloated code after the fact.</p>
+<p><strong>Practical takeaway:</strong> the project's comparison page covers 21 tasks in 23 runs, reporting averages of 51.4% less code, 68.7% fewer session tokens and 53.2% lower cost. The widely quoted 69.3% cost drop is one space-elevator case (78.8% fewer session tokens), not a universal average, and some figures are vendor estimates. The multi-agent harness is a research preview needing Linux, Slurm, shared storage and Blender. Copy the idea anyway: put lean-output rules into the skill up front, and don't over-compress code you still need to maintain.</p>
+
+<h2>3. Google's 70 AI tips: API file slicing and the $420 subscription audit</h2>
+<p>Google's year-end list of 70 Gemini and Search tips went viral again this week, and two items are direct bill reducers. File Slicing lets you specify PDF page ranges, spreadsheet cell ranges, or audio and video start and end times on eligible Gemini models through the API, so the model reads only the slice and you are billed only for what it consumes. Google's docs list static file slicing as GA in the GenerateContent API v1 and v1beta1 with current Gen AI SDKs; as the tip itself warns, you must set it in the API request, not by telling the chat box to ignore the rest of the file. Tip 36 is simpler: ask Gemini with @Gmail to list every auto-renewing subscription from the past six months with monthly cost and next renewal date. Android Police reported finding two forgotten memberships plus a better broadband deal, saving roughly $420 a year.</p>
+<p><strong>Practical takeaway:</strong> slice at the API layer for document-heavy automations, and run the subscription audit once this week. Bonus time-savers from the same list: Fill with Gemini and the =AI function in Sheets for bulk research with source links, and Chrome Skills saved as slash commands for prompts you reuse.</p>
+
+<h2>4. OpenClacky: a 16-tool MIT agent built around cache hits</h2>
+<p>OpenClacky (clacky-ai/openclacky, MIT, around 1,221 stars with a December 25 push) is a self-hosted, BYOK agent that claims roughly 0.8x the token cost of Claude Code on comparable workloads, versus about 1.5x for OpenClaw and 3x for Hermes. The claimed savings come from engineering choices rather than a magic model: 16 core tools plus one invoke_skill meta-tool instead of sprawling tool schemas, a system prompt that is never modified so cached prefixes stay valid, insert-then-compress caching, and background compression with cache warmup while the agent is idle. Its README claims a 50%+ reduction in cold-start first-token cost. These are project claims, so verify on your own tasks.</p>
+<p><strong>Practical takeaway:</strong> tool schemas and cache stability are a large part of the bill. Count your active tools, keep the system prompt fixed across turns, and move rarely used capabilities behind a single dispatcher before paying for a bigger model.</p>
+
+<h2>5. Opus 5.6 xhigh: frontier score at roughly one-tenth the task cost</h2>
+<p>Artificial Analysis's dual-model evaluation published this week puts Claude Opus 5.6 at maximum effort at 65 on the Intelligence Index v5.1, ahead of Fable 5.2's 62, with 73% on Terminal-Bench 4.1, 92% on AutomationBench and hallucination down from 50% on 5.5 to 31%. The practical headline is effort tiering: at xhigh, Opus 5.6 reaches Fable 5.2 max intelligence for $3.35 per task versus $32.63, about 90% less. The caveat is equally useful: on agentic knowledge work (AA-Briefcase) 5.6 scored 1,758 Elo, below 5.5. Separately, Epoch AI estimates the best open model that fits on a 48GB MacBook Pro trails the cloud frontier by about 11.2 months on average, but only 5 to 7 months on coding and STEM, which helps when planning a local fallback.</p>
+<p><strong>Practical takeaway:</strong> benchmark the effort dial for each job rather than picking one model and one setting for everything. High effort for routine agents, max only for the hard tail.</p>
+
+<div class="tip">
+<p><strong>Automation tip of the day: price the finished step, then gate the loop</strong></p>
+<p>Five moves that compound this week: (1) route by complexity, starting with a free heuristic classifier or an effort dial before paying for a classifier model; (2) write lean from the first line and slice document inputs at the API level so you never pay to re-read a 300-page file; (3) keep tool schemas small and the system prompt stable so cache hits do the heavy lifting; (4) put hard per-run budgets, quality-gate escalation and DLP in front of any autonomous loop, since most of these controls are off by default; (5) track dollars per completed task and human handoffs every week. If either number rises, fix the harness before switching models.</p>
+</div>
+
+<div class="sponsor">
+<p><strong>Sponsor</strong></p>
+<p>Practical AI automation, explained without the hype.</p>
+<ul>
+<li><a href="https://ai-gumroad-products.vercel.app/">Free and low-cost AI digital products</a></li>
+<li><a href="https://ko-fi.com/aidaily">Support this newsletter on Ko-fi</a></li>
+<li><a href="https://buymeacoffee.com/felovery">Buy the author a coffee</a></li>
+</ul>
+</div>
+
+<p class="footer">Independent analysis of practical AI tools. Prices and benchmarks change quickly &mdash; verify before relying on them.</p>
+</div>
+
+<div class="nl-promo" style="margin:28px 0;padding:18px 20px;border:1px solid #2a2a40;border-radius:12px;background:#0f1020;color:#e5e7eb;font-family:system-ui,Arial">
+  <div style="font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#a78bfa;margin-bottom:6px">Sponsor &middot; AI Automation Daily</div>
+  <p style="margin:0 0 10px;line-height:1.6"><strong>Need this built for you?</strong> We design done-for-you AI automation &mdash; WhatsApp outreach, faceless video pipelines, content &amp; SEO engines, custom agents &mdash; that runs 24/7 at USD 0. <a href="mailto:felovery@gmail.com?subject=AI%20Automation%20project" style="color:#34d399">Email us &rarr;</a></p>
+  <p style="margin:0;font-size:14px"><a href="https://ai-gumroad-products.vercel.app/" target="_blank" rel="noopener" style="color:#fbbf24">&#128722; Free AI Kits</a> &nbsp;&middot;&nbsp; <a href="https://ko-fi.com/aidaily" target="_blank" rel="noopener" style="color:#fff">&#9749; Support on Ko-fi</a> &nbsp;&middot;&nbsp; <a href="https://buymeacoffee.com/felovery" target="_blank" rel="noopener" style="color:#ffd700">&#9749; Buy Me a Coffee</a></p>
+</div>
+<p style="font-size:12px;color:#9aa0aa;margin-top:8px">Some links are affiliate links; they cost you nothing and help keep this newsletter free.</p>
+</body></html>
