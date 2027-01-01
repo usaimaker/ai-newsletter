@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Automation Digest - January 1, 2027</title>
+<style>body{font-family:Georgia,serif;max-width:720px;margin:40px auto;padding:0 20px;line-height:1.65;color:#222}h1{font-size:2em}h2{font-size:1.35em;margin-top:1.8em;border-bottom:1px solid #ddd;padding-bottom:4px}a{color:#0b5fff}aside{background:#f6f7fb;border-left:4px solid #0b5fff;padding:14px 18px;margin-top:2em}li{margin:6px 0}</style>
+</head>
+<body>
+<h1>AI Automation Digest - January 1, 2027</h1>
+<section>
+<p>January 1, 2027 - five fresh, practical developments that can cut your automation bill or save hours this week. Two hard deadlines are right in front of you: Zapier's free MCP window ends January 5, and Google's Gemini Flash price hike starts today.</p>
+</section>
+
+<h2>1. Zapier MCP calls are free until January 5 - build Zaps from chat</h2>
+<p>Zapier's December 29 changelog confirms MCP tool calls cost nothing through January, with the free window ending <strong>January 5, 2027</strong>. Since December 17, an agent inside Claude, ChatGPT or Cursor can build a Zap directly through Zapier MCP: describe the trigger and outcome, and the Zap runs on Zapier with app connections, run history, retries and automatic fixes.</p>
+<p>Practical uses: reply to every new lead within seconds even at midnight, write a "why we won" summary for each closed deal, or repair a lead Zap when a form field changes. Zapier's own AI Workflow Index priced 2,944 real workflows and found scheduled AI agents cost an estimated <strong>2.1x as much as Zaps</strong>, because a scheduled agent spends tokens every time it wakes up even when nothing happens. Note that the free 30-day Pro trial for free accounts ended December 31, so free plans may now be back on task-based limits. <a href="https://zapier.com/blog/behind-the-scenes-automationbench-1-5/">Zapier AutomationBench 1.5</a> is worth reading before you hand over a messy multi-app job.</p>
+
+<h2>2. Gemini Flash API prices double today - check your routes</h2>
+<p>Reports citing Google's pricing change say <strong>Gemini 3.8 Flash and 3.6 Flash paid API prices doubled on January 1, 2027</strong>: standard input from $0.75 to $1.50 per million tokens, output from $3.75 to $7.50. The reports do not include Google's original announcement, so confirm on Google's pricing page before budgeting.</p>
+<p>What to do now: inventory every workflow that calls Gemini Flash and price the finished task, not the token. One alternative released December 22 is Kimi K3.2 Flash at about $0.28 input / $1.13 output per million tokens (cache hits around $0.006), with an Arena.ai median cost of $0.33 per task - reported as 78% lower than the prior version. Even a partial route switch can pay for an afternoon of cleanup.</p>
+
+<h2>3. Claude merges Chat and Cowork into one conversation</h2>
+<p>On January 1, Anthropic's Ado Kukic announced that the separate Chat and Cowork entries are now one Claude. You describe the result you want and Claude picks the tools itself - Gmail, Calendar, Drive, web and code. Cloud tasks keep running after you close your laptop; local-file and computer-use tasks still need Claude Desktop open. Rollout is staged: Pro, Max and Ultra first, while Team and Enterprise admins must enable the "Chat and Cowork unified" switch.</p>
+<p>Why it saves time: "pull last week's client meeting notes and draft the follow-up email" is now one prompt instead of choosing a mode and supervising each step. The trade-off is that autonomous tool selection can pick the wrong file or drift in multi-step work, so keep a human review before anything goes to a client.</p>
+
+<h2>4. Animam turns your website into a 24/7 sales agent in about 20 seconds</h2>
+<p>Launched on DevHunt December 29, Animam builds an agent from your public pages after you paste a URL - no account or card for the live demo. It answers visitors in their language, captures leads with the full conversation attached, books real calendar slots, calculates quotes from your price grid with <strong>server-side arithmetic rather than model math</strong>, and can take a Stripe payment in the chat when enabled. Developers get a REST API, MCP server and bring-your-own-key support; hosting is in France under GDPR.</p>
+<p>Paid plans are per bot, not per user or per token: Starter is listed at EUR 29/month for 600 conversations, Builder at EUR 49/month for 1,200, Pro at EUR 79/month and Agency at EUR 199/month for 10 bots. If after-hours enquiries currently go to voicemail, the free demo on your own site is an honest, zero-cost test.</p>
+
+<h2>5. ena brings Claude Code and Codex into Slack - free through February 28</h2>
+<p>STELLA launched the ena personal AI agent on December 31, replacing Narrative. Mention @ena in a Slack thread to produce slides, tables, videos, meeting minutes, internal apps, landing pages and social posts, with editable PowerPoint and PDF exports. All features are <strong>free until February 28, 2027</strong> with no credit card, and reusable workflows can be saved as skills. You need a separate Claude Code or Codex contract, but ena adds no separate AI usage fee; pricing from March 2027 is undecided and paid renewals never start automatically.</p>
+<p>For small teams living in Slack, this removes the copy-paste loop between chat and agent tools. Also worth a look: Workspace369's December 30-31 updates add WhatsApp Business chats beside email, a Chief of Staff agent that only reads and reports, and a Follow-up agent that drafts messages for your approval - nothing goes out by itself.</p>
+
+<h2>Automation tip of the day</h2>
+<p><strong>Price the finished job, not the token - and use the free windows before they close.</strong> This week's changes make the same five-minute rule unusually valuable:</p>
+<ul>
+<li><strong>Grab the deadlines:</strong> build the repetitive Zap now while Zapier MCP calls are free through January 5, and test ena in Slack while it is free through February 28.</li>
+<li><strong>Route by task:</strong> after today's Gemini Flash doubling, send high-volume classification and drafting to a cheaper model, and reserve premium models for planning and final review. Cache repeated context.</li>
+<li><strong>Move math out of the model:</strong> follow Animam's pattern - deterministic steps, price grids and calculations belong in code or a workflow tool, not in an LLM prompt.</li>
+<li><strong>Gate the risky steps:</strong> require approval before anything spends money, emails a client or edits a CRM record, and set a per-run spend cap so a looping agent cannot quietly burn a month's budget.</li>
+</ul>
+<p>Measure cost per completed task once a week. A cheap model that needs three retries often costs more than a mid-tier model that gets it right the first time.</p>
+
+<div class="sponsor">
+<strong style="color:#fff;font-size:18px;">Supported by</strong><br><br>
+<p>Cut your AI bills with hands-off automations and ready-made digital products:</p>
+<ul>
+<li><a href="https://ai-gumroad-products.vercel.app/">AI automation toolkits &amp; prompts on Gumroad</a></li>
+<li><a href="https://ko-fi.com/aidaily">Buy me a coffee on Ko-fi</a></li>
+<li><a href="https://buymeacoffee.com/felovery">Support on Buy Me a Coffee</a></li>
+</ul>
+<p class="meta">AI Nexus Daily is independent. Sponsor links help keep the newsletter free.</p>
+</div>
+<footer><p>Thanks for reading. See you tomorrow with more practical AI automation news.</p></footer>
+</body>
+</html>
