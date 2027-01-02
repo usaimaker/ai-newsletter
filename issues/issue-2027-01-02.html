@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Automation Digest - January 1, 2027</title>
+<style>body{font-family:Georgia,serif;max-width:720px;margin:40px auto;padding:0 20px;line-height:1.65;color:#222}h1{font-size:2em}h2{font-size:1.35em;margin-top:1.8em;border-bottom:1px solid #ddd;padding-bottom:4px}a{color:#0b5fff}aside{background:#f6f7fb;border-left:4px solid #0b5fff;padding:14px 18px;margin-top:2em}li{margin:6px 0}</style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9959815194191047" crossorigin="anonymous"></script>
+</head>
+<body>
+<h1>AI Automation Digest - January 2, 2027</h1>
+<section>
+<p>January 2, 2027 - five fresh, practical developments that can cut your automation bill or save hours this week. The new year starts with a real repricing: one half-price frontier beta, three free or self-hosted agent options, and a set of January 1 price hikes worth auditing today.</p>
+</section>
+<section>
+<h2>1. Grok 5 beta opens at half-price API rates</h2>
+<p>xAI opened the Grok 5 beta on December 31 to Ultra subscribers and invited testers, with a public waitlist. The beta API is priced at $1 input / $3 output per million tokens, with 576K context and a reported 60 on the Artificial Analysis Intelligence Index v5.1.1. AI Briefing's task-level math puts a finished agentic coding job at about $4.27 versus $15.62 for Claude Opus 5.6.</p>
+<p><strong>Practical angle:</strong> prompts of 256K tokens or more double the whole-request rate, so long-context jobs lose the discount. Access is invite-only, so benchmark your own task cost before moving a production workflow. <a href="https://ai2india.com/daily/2027-01-02.html">Source</a></p>
+</section>
+<section>
+<h2>2. Agent Zero v3.0 makes self-hosted agents lighter and safer</h2>
+<p>Released December 31 under the MIT license and still free (you pay only for your model or local server), Agent Zero v3 cuts the Docker download from 3.20 GB to 694 MB and the installed image by 7.02 GB, with 42% less idle RAM in maker-reported comparisons. Each project now gets its own Linux sandbox via PRoot, so library versions stop colliding, and temporary sandboxes expire after 7 days of inactivity while keeping workspace files. Chrome Bridge lets the agent reuse one signed-in Chrome tab.</p>
+<p><strong>Practical angle:</strong> heavy packages download on first use, so the 694 MB figure is a starting size, not a ceiling. Upgrading from v2 means a fresh v3 container plus backup and restore. <a href="https://aiagentswatch.com/posts/agent-zero-v3-download">Source</a></p>
+</section>
+<section>
+<h2>3. OpenClaw adds a no-credit-card free start</h2>
+<p>OpenClaw's January 1 release (2026.12.27) adds a "No, start free" option in guided terminal and web setup. You sign in to OpenRouter with no card and get 50 requests per day on free models; buying at least 10 credits raises the allowance to 1,000 per day. The software itself has no paid tier.</p>
+<p><strong>Practical angle:</strong> read the privacy trade-off first - some free models may train on your messages, and paid fallback models you configured can still charge money. Opt out of training in OpenRouter settings and keep passwords, customer records and contracts out of the session. <a href="https://www.aisuites.ai/insights/free-ai-agent-openclaw-no-card">Source</a></p>
+</section>
+<section>
+<h2>4. Freebuff offers an ad-funded unlimited coding agent</h2>
+<p>Codebuff's Freebuff, updated January 2, pitches unlimited AI coding across desktop, CLI, browser and phone with no credit card or API key, funded by ads. It bundles specialized coding agents, full-stack web deployment and frontier-level models including DeepSeek V4.1 Flash, and reports more than 1.3 million developers.</p>
+<p><strong>Practical angle:</strong> an excellent zero-cost sandbox for prototypes and one-off scripts, but ad-funded tools are a poor place for client data or production secrets. Keep sensitive work in a self-hosted or paid private environment. <a href="https://github.com/CodebuffAI/codebuff">Source</a></p>
+</section>
+<section>
+<h2>5. January 1 price reset, and where free options really live</h2>
+<p>Several bills went up on January 1: Gemini 3.8/3.6 Flash paid API rates doubled to $1.50 / $7.50 per million tokens with batch and cache rates doubled too, Gemini 4 adds a 1.25x cache-write fee on January 12, Microsoft's Copilot Credit Capacity Pack rose from $200 to $250, and AWS B200 reservations go up 10% on January 7.</p>
+<p>At the same time, BotPickr's January 2 directory of 284 AI bots shows 207 (73%) have some free option - 62 fully free or open source and 145 free to start. The gap is by job: research and docs are 42% fully free, while customer support is 57% paid-only. <a href="https://botpickr.com/ai-bot-prices/">BotPickr data</a> &middot; <a href="https://ai2india.com/daily/2027-01-02.html">Pricing roundup</a></p>
+</section>
+<section>
+<h2>Automation tip of the day</h2>
+<p><strong>Price the finished job, then gate the loop.</strong> With January 1 repricing in force, spend 15 minutes on a cost-per-completed-task audit of every scheduled job: log the model, cache hit rate, retries and total dollars per week. Then apply four levers in order:</p>
+<ul>
+<li><strong>Move math out of the model:</strong> price grids, quotas and deterministic steps belong in code or a workflow tool, not an LLM prompt.</li>
+<li><strong>Route by difficulty:</strong> send free or cheap-tier models the routine 80% of steps, and escalate only when verification fails.</li>
+<li><strong>Pin a fallback:</strong> keep at least two models configured so a price hike or doubled rate does not stop your pipeline overnight.</li>
+<li><strong>Gate the risky steps:</strong> require human approval before anything spends money, emails a customer or edits a record, and set a hard daily spend cap.</li>
+</ul>
+<p>A free agent that needs four retries is more expensive than a $1 model that finishes on the first pass. Measure dollars per completed task, not price per million tokens.</p>
+</section>
+<div class="sponsor">
+<strong style="color:#fff;font-size:18px;">Supported by</strong><br><br>
+<p>Cut your AI bills with hands-off automations and ready-made digital products:</p>
+<ul>
+<li><a href="https://ai-gumroad-products.vercel.app/">AI automation toolkits &amp; prompts on Gumroad</a></li>
+<li><a href="https://ko-fi.com/aidaily">Buy me a coffee on Ko-fi</a></li>
+<li><a href="https://buymeacoffee.com/felovery">Support on Buy Me a Coffee</a></li>
+</ul>
+<p class="meta">AI Nexus Daily is independent. Sponsor links help keep the newsletter free.</p>
+</div>
+<footer><p>Thanks for reading. See you tomorrow with more practical AI automation news.</p></footer>
+
+<div class="nl-promo" style="margin:28px 0;padding:18px 20px;border:1px solid #2a2a40;border-radius:12px;background:#0f1020;color:#e5e7eb;font-family:system-ui,Arial">
+  <div style="font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#a78bfa;margin-bottom:6px">Sponsor &middot; AI Automation Daily</div>
+  <p style="margin:0 0 10px;line-height:1.6"><strong>Need this built for you?</strong> We design done-for-you AI automation &mdash; WhatsApp outreach, faceless video pipelines, content &amp; SEO engines, custom agents &mdash; that runs 24/7 at $0. <a href="mailto:felovery@gmail.com?subject=AI%20Automation%20project" style="color:#34d399">Email us &rarr;</a></p>
+  <p style="margin:0;font-size:14px"><a href="https://ai-gumroad-products.vercel.app/" target="_blank" rel="noopener" style="color:#fbbf24">&#128722; Free AI Kits</a> &nbsp;&middot;&nbsp; <a href="https://ko-fi.com/aidaily" target="_blank" rel="noopener" style="color:#fff">&#9749; Support on Ko-fi</a> &nbsp;&middot;&nbsp; <a href="https://buymeacoffee.com/felovery" target="_blank" rel="noopener" style="color:#ffd700">&#9749; Buy Me a Coffee</a></p>
+</div>
+<p style="font-size:12px;color:#9aa0aa;margin-top:8px">Some links are affiliate links; they cost you nothing and help keep this newsletter free.</p>
+</body>
+</html>
